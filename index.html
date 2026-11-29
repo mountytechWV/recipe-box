@@ -204,6 +204,37 @@ main{padding:30px 0 72px}
 .meal button:hover{background:rgba(0,0,0,.08)}
 .nothing{margin:0}
 .addmeal{align-self:flex-start;margin-top:auto;border-style:dashed;border-color:var(--rule-2)}
+.dayacts{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px}.dayacts .addmeal{margin-top:0}
+.occlink{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 2px;min-height:36px;color:var(--muted);font-family:var(--type);font-weight:700;font-size:14px;cursor:pointer}
+.occlink:hover{color:var(--red)}
+.k-peach{--ob:var(--peach);--of:var(--peach-f)}.k-blush{--ob:var(--blush);--of:var(--blush-f)}.k-lilac{--ob:var(--lilac);--of:var(--lilac-f)}.k-sky{--ob:var(--sky);--of:var(--sky-f)}.k-butter{--ob:var(--butter);--of:var(--butter-f)}.k-sage{--ob:var(--sage);--of:var(--sage-f)}.k-mint{--ob:var(--mint);--of:var(--mint-f)}
+.occ{border:2px solid var(--of);border-radius:4px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+.occ-head{display:flex;align-items:flex-start;gap:6px;background:var(--ob);color:var(--of);padding:8px 4px 8px 12px;border-bottom:2px solid var(--of)}
+.occ-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.occ-kind{display:flex;align-items:center;gap:5px;font-family:var(--type);font-size:12px;font-weight:700}
+.occ h3{margin:0;font-family:var(--hand);font-weight:700;font-size:28px;line-height:1.05;overflow-wrap:anywhere}
+.occ-g{font-family:var(--type);font-size:13px}
+.occ-edit{flex:none;width:40px;height:40px;border:0;background:transparent;color:inherit;border-radius:3px;cursor:pointer;display:grid;place-items:center}
+.occ-edit:hover{background:rgba(0,0,0,.08)}
+.occ-notes{margin:0;padding:8px 12px 0;font-size:14px;line-height:1.45;white-space:pre-line;color:var(--ink-2)}
+.day .occ ul{padding:10px 10px 0}
+.occ .nothing{padding:8px 12px 0}
+.occ-acts{display:flex;flex-wrap:wrap;gap:6px;padding:10px}
+.occ-acts .btn{border-width:1.5px;border-color:var(--rule-2)}
+.occ-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:-4px 0 18px}
+.occ-bar .lblp{font-family:var(--type);font-weight:700;color:var(--muted);font-size:14px}
+.occ-bar ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.occ-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1.5px solid var(--of);border-radius:3px;background:var(--ob);color:var(--of);font-family:var(--type);font-size:14px;cursor:pointer}
+.occ-chip small{font-size:12px;opacity:.85}
+.occ-chip:hover b{text-decoration:underline}
+.occpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.occpick button{display:flex;align-items:center;gap:8px;min-height:54px;padding:6px 10px;border:1.5px solid var(--rule-2);border-radius:3px;background:var(--paper);text-align:left;cursor:pointer;font-family:var(--type)}
+.occpick button span{display:flex;flex-direction:column;min-width:0}.occpick button small{font-size:12px;color:var(--muted)}
+.occpick button[aria-pressed="true"]{background:var(--ob);border-color:var(--of);color:var(--of)}.occpick button[aria-pressed="true"] small{color:inherit}
+.occ-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.occ-row label{display:block}
+@media (max-width:480px){.occ-row{grid-template-columns:1fr}}
+.dlg .lblp span{font-weight:400}
+.pick .picked{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-family:var(--type);font-size:12px;font-weight:700;color:var(--sage-f);white-space:nowrap}
 .daypick{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
 .daypick button{min-height:54px;border:1.5px solid var(--rule-2);border-radius:3px;background:var(--paper);font-family:var(--type);font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .daypick button small{font-weight:400;font-size:12px;color:var(--muted)}
@@ -1292,7 +1323,7 @@ const TOUR=()=>[
   {c:'tg2',ic:I.search,t:'Finding a recipe',p:'Flip through the letter tabs just like a real recipe box, or pick a category. The search box looks through ingredients too, so typing “chicken” finds every chicken dish.'},
   {c:'tg6',ic:I.plus,t:'Adding recipes',p:'Tap <b>Add recipe</b> to type one in. You can also bring one in from a website, scan it from a cookbook with your camera, or add a file someone sent you.'},
   {c:'tg3',ic:I.pot,t:'Cooking',p:'Open a recipe and tap <b>Start cooking</b>. You get one big step at a time, with timers you can start with a tap. Turn on <b>Read aloud</b> and Recipe Box reads each step to you.'},
-  {c:'tg4',ic:I2.cal,t:'Planning and shopping',p:'Add recipes to your <b>Meal plan</b> for the week, and Recipe Box builds your shopping list. Not sure what to cook? <b>What can I make?</b> on the main page shows recipes that use what you already have.'},
+  {c:'tg4',ic:I2.cal,t:'Planning and shopping',p:'Add recipes to your <b>Meal plan</b> for the week, or plan a <b>special occasion</b> like a holiday dinner, and Recipe Box builds your shopping list. Not sure what to cook? <b>What can I make?</b> on the main page shows recipes that use what you already have.'},
   {c:'tg7',ic:I.gear,t:'Keeping your recipes safe',p:'The settings button has backups, sync, text size, and <b>Recently deleted</b>. If you delete a recipe by mistake, you have 30 days to put it back. The <b>?</b> button opens the help guide anytime.'}];
 function tourDlg(){const T=TOUR();let k=0;$$('.scrim').forEach(x=>x.remove());const w=document.createElement('div');w.className='scrim';document.body.appendChild(w);
   const done=()=>{lsSet('rb-tour','done');w.remove()};
@@ -1396,31 +1427,105 @@ function shopText(){const items=shopItems().filter(i=>!S.box.shop.checked[i.key]
   AISLE_ORDER.forEach(a=>{const its=items.filter(i=>i.aisle===a).sort((x,y)=>collator.compare(x.i,y.i));if(!its.length)return;out+='\n'+a+'\n';its.forEach(i=>{out+='[ ] '+(i.amt?i.amt+' ':'')+i.i+'\n'})});return out}
 
 /* ---------- meal plan ---------- */
-function viewPlan(){const ws=S.week||weekStart(new Date());S.week=ws;const today=dkey(new Date());const days=[...Array(7)].map((_,k)=>addDays(ws,k));
+/* Special occasions live inside the meal plan. A day can hold an {occasion:{...}} entry, and the dishes for it are
+   ordinary plan entries with an oid pointing at it. Older copies of the app skip the occasion entry and show the dishes as normal meals. */
+const OCC_KINDS=[['Holiday','peach','Like Thanksgiving dinner'],['Birthday','blush','Like Mom’s birthday dinner'],['Anniversary','lilac','Like our anniversary dinner'],['Business','sky','Like a business brunch'],['Party','butter','Like a game day party'],['Family','sage','Like Sunday dinner at Grandma’s'],['Other','mint','Give it a name']];
+const OCC_MEALS=['Breakfast','Brunch','Lunch','Dinner','Other'];
+const COURSES=['Appetizer','Main','Side','Dessert','Drinks','Other'];
+const STAR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+const occKind=k=>OCC_KINDS.find(x=>x[0]===k)||OCC_KINDS[OCC_KINDS.length-1];
+const isOcc=e=>!!(e&&e.occasion&&e.occasion.id);
+function allOccasions(){const out=[];Object.entries(S.box.plan).forEach(([k,arr])=>(Array.isArray(arr)?arr:[]).forEach(e=>{if(isOcc(e))out.push({...e.occasion,day:k})}));return out.sort((a,b)=>a.day.localeCompare(b.day)||collator.compare(a.name||'',b.name||''))}
+const findOcc=oid=>allOccasions().find(o=>o.id===oid)||null;
+function occDishes(day,oid){return (S.box.plan[day]||[]).map((e,ix)=>({...e,ix})).filter(e=>e.oid===oid&&byId(e.id)).sort((a,b)=>COURSES.indexOf(a.meal)-COURSES.indexOf(b.meal))}
+const occName=(kind,meal)=>kind==='Other'?'Special '+meal.toLowerCase():kind+' '+meal.toLowerCase();
+const occWhen=o=>[o.meal,o.time].filter(Boolean).join(', ');
+const dayLabel=k=>{const d=fromKey(k);return DOW[d.getDay()].slice(0,3)+' '+short(d)+(d.getFullYear()!==new Date().getFullYear()?', '+d.getFullYear():'')};
+function occCard(k,o){const kd=occKind(o.kind);const dishes=occDishes(k,o.id);const when=occWhen(o);
+  return `<section class="occ k-${kd[1]}" aria-label="${esc(o.name)}"><div class="occ-head"><div class="occ-t"><span class="occ-kind">${STAR}${esc(kd[0])}${when?' · '+esc(when):''}</span><h3>${esc(o.name)}</h3>${o.guests?`<span class="occ-g">For ${o.guests} ${o.guests===1?'person':'people'}</span>`:''}</div><button type="button" class="occ-edit" data-act="occedit" data-v="${esc(o.id)}" aria-label="Edit ${esc(o.name)}" title="Edit">${I.edit}</button></div>
+${o.notes?`<p class="occ-notes">${esc(o.notes)}</p>`:''}
+${dishes.length?`<ul>${dishes.map(e=>{const r=byId(e.id);return `<li class="meal ${tagClass(mainTag(r))}"><span class="mlabel">${esc(e.meal||'Dish')}</span><a href="#/r/${encodeURIComponent(r.id)}">${esc(r.name)}</a><button type="button" data-act="plandel" data-v="${k}|${e.ix}" aria-label="Remove ${esc(r.name)} from ${esc(o.name)}">×</button></li>`}).join('')}</ul>`:'<p class="subtle nothing">No dishes yet</p>'}
+<div class="occ-acts"><button class="btn small" data-act="occdish" data-v="${esc(o.id)}">${I.plus}Add a dish</button>${dishes.length?`<button class="btn small" data-act="occshop" data-v="${esc(o.id)}">${I2.cart}Shop for it</button>`:''}</div></section>`}
+function viewPlan(){const ws=S.week||weekStart(new Date());S.week=ws;const today=dkey(new Date());const days=[...Array(7)].map((_,k)=>addDays(ws,k));const wkeys=days.map(dkey);
   const weekIds=[];days.forEach(d=>(S.box.plan[dkey(d)]||[]).forEach(e=>{if(byId(e.id))weekIds.push(e)}));
+  const soon=allOccasions().filter(o=>o.day>=today&&!wkeys.includes(o.day)).slice(0,6);
   return `<div class="plan-head"><h1>Meal plan</h1><div class="actions"><button class="btn icon-btn" data-act="wk" data-v="-7" aria-label="Previous week">${I.prev}</button><div class="wkname"><b>${short(days[0])} to ${short(days[6])}</b>${dkey(ws)===dkey(weekStart(new Date()))?'<span>This week</span>':`<button class="linkbtn" data-act="wk" data-v="0">Back to this week</button>`}</div><button class="btn icon-btn" data-act="wk" data-v="7" aria-label="Next week">${I.next}</button></div></div>
-<div class="week">${days.map(d=>{const k=dkey(d);const ents=(S.box.plan[k]||[]).map((e,ix)=>({...e,ix})).filter(e=>byId(e.id)).sort((a,b)=>MEALS.indexOf(a.meal)-MEALS.indexOf(b.meal));
-  return `<section class="day ${k===today?'today':''}" aria-label="${DOW[d.getDay()]} ${short(d)}"><div class="band"><h2>${DOW[d.getDay()]}</h2><span>${short(d)}${k===today?', today':''}</span></div><div class="day-body">
-${ents.length?`<ul>${ents.map(e=>{const r=byId(e.id);if(!r)return '';return `<li class="meal ${tagClass(mainTag(r))}"><span class="mlabel">${esc(e.meal)}</span><a href="#/r/${encodeURIComponent(r.id)}">${esc(r.name)}</a><button type="button" data-act="plandel" data-v="${k}|${e.ix}" aria-label="Remove ${esc(r.name)} from ${DOW[d.getDay()]}">×</button></li>`}).join('')}</ul>`:'<p class="subtle nothing">Nothing planned</p>'}
-<button class="btn small addmeal" data-act="planadd" data-v="${k}">${I.plus}Add a recipe</button></div></section>`}).join('')}</div>
+<div class="occ-bar"><button class="btn small" data-act="occnew" data-v="">${STAR}Plan a special occasion</button>${soon.length?`<span class="lblp">Coming up</span><ul>${soon.map(o=>`<li><button type="button" class="occ-chip k-${occKind(o.kind)[1]}" data-act="occgo" data-v="${o.day}" aria-label="${esc(o.name)}, ${esc(dayLabel(o.day))}. Go to that week">${STAR}<b>${esc(o.name)}</b><small>${esc(dayLabel(o.day))}</small></button></li>`).join('')}</ul>`:''}</div>
+<div class="week">${days.map(d=>{const k=dkey(d);const all=(S.box.plan[k]||[]).map((e,ix)=>({...e,ix}));const occs=all.filter(isOcc);const oids=new Set(occs.map(e=>e.occasion.id));
+  const ents=all.filter(e=>byId(e.id)&&!(e.oid&&oids.has(e.oid))).sort((a,b)=>MEALS.indexOf(a.meal)-MEALS.indexOf(b.meal));
+  return `<section class="day ${k===today?'today':''}" id="day-${k}" aria-label="${DOW[d.getDay()]} ${short(d)}"><div class="band"><h2>${DOW[d.getDay()]}</h2><span>${short(d)}${k===today?', today':''}</span></div><div class="day-body">
+${occs.map(e=>occCard(k,e.occasion)).join('')}
+${ents.length?`<ul>${ents.map(e=>{const r=byId(e.id);if(!r)return '';return `<li class="meal ${tagClass(mainTag(r))}"><span class="mlabel">${esc(e.meal)}</span><a href="#/r/${encodeURIComponent(r.id)}">${esc(r.name)}</a><button type="button" data-act="plandel" data-v="${k}|${e.ix}" aria-label="Remove ${esc(r.name)} from ${DOW[d.getDay()]}">×</button></li>`}).join('')}</ul>`:(occs.length?'':'<p class="subtle nothing">Nothing planned</p>')}
+<div class="dayacts"><button class="btn small addmeal" data-act="planadd" data-v="${k}">${I.plus}Add a recipe</button><button type="button" class="occlink" data-act="occnew" data-v="${k}">${STAR}Special occasion</button></div></div></section>`}).join('')}</div>
 <div class="actions" style="margin-top:22px">${weekIds.length?`<button class="btn primary" data-act="planshop">${I2.cart}Add this week to the shopping list</button>`:''}</div>`}
-function planDialog(opts){const fixedRecipe=opts.id?byId(opts.id):null;let meal='Dinner',day=opts.day||dkey(new Date());
-  const days=[...Array(14)].map((_,k)=>addDays(new Date(),k));
+/* the recipe list used in the meal plan dialogs. mark(id) can return a short label to show next to recipes already added */
+function recipePicker(w,onPick,mark){const pq=$('#pq',w),res=$('#pres',w);const draw=()=>{const q=pq.value.trim().toLowerCase();let list=sortRecipes(S.box.recipes);if(q)list=list.filter(r=>r.name.toLowerCase().includes(q)).sort((a,b)=>(b.name.toLowerCase().startsWith(q))-(a.name.toLowerCase().startsWith(q)));
+    else{const favs=list.filter(r=>r.fav);list=favs.length?favs:list}
+    res.innerHTML=list.slice(0,8).map(r=>{const m=mark?mark(r.id):'';return `<li><button type="button" data-pick="${esc(r.id)}"><span class="sw2 ${tagClass(mainTag(r))}"></span>${esc(r.name)}${m?`<small class="picked">${I.check}${esc(m)}</small>`:''}</button></li>`}).join('')||'<li class="subtle">No recipes match that name.</li>'};
+  pq.addEventListener('input',draw);res.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)onPick(b.dataset.pick)});draw();setTimeout(()=>pq.focus(),30);return draw}
+function planDialog(opts){const fixedRecipe=opts.id?byId(opts.id):null;let meal='Dinner',course='Main',day=opts.day||dkey(new Date()),oid=null;
+  const days=[...Array(14)].map((_,k)=>addDays(new Date(),k));const today=dkey(new Date());
+  const occs=fixedRecipe?allOccasions().filter(o=>o.day>=today).slice(0,8):[];
+  const segHtml=()=>oid?COURSES.map(m=>`<button type="button" data-course="${m}" aria-pressed="${m===course}">${m}</button>`).join(''):MEALS.map(m=>`<button type="button" data-meal="${m}" aria-pressed="${m===meal}">${m}</button>`).join('');
   const w=openDlg(`<h2>${fixedRecipe?'Add to meal plan':'Add a recipe to '+DOW[fromKey(day).getDay()]}</h2>
 ${fixedRecipe?`<p><b>${esc(fixedRecipe.name)}</b></p><p class="lblp">Which day?</p><div class="daypick">${days.map((d,k)=>`<button type="button" data-day="${dkey(d)}" aria-pressed="${dkey(d)===day}">${k===0?'Today':k===1?'Tomorrow':DOW[d.getDay()].slice(0,3)}<small>${short(d)}</small></button>`).join('')}</div>`:''}
-<p class="lblp">Which meal?</p><div class="seg" role="group" aria-label="Meal">${MEALS.map(m=>`<button type="button" data-meal="${m}" aria-pressed="${m===meal}">${m}</button>`).join('')}</div>
+${occs.length?`<p class="lblp">Or add it to a special occasion</p><div class="occpick">${occs.map(o=>`<button type="button" class="k-${occKind(o.kind)[1]}" data-oid="${esc(o.id)}" aria-pressed="false">${STAR}<span><b>${esc(o.name)}</b><small>${esc(dayLabel(o.day))}</small></span></button>`).join('')}</div>`:''}
+<p class="lblp" id="mlab">Which meal?</p><div class="seg" id="mseg" role="group" aria-labelledby="mlab">${segHtml()}</div>
 ${fixedRecipe?'':`<label class="lblp" for="pq">Find a recipe</label><input class="in" id="pq" placeholder="Start typing a recipe name" autocomplete="off"><ul class="pick" id="pres"></ul>`}
 <div class="acts"><button class="btn" data-close>Cancel</button>${fixedRecipe?`<button class="btn primary" data-ok>Add to plan</button>`:''}</div>`);
-  const add=id=>{(S.box.plan[day]=S.box.plan[day]||[]).push({id,meal});persist();w.remove();toast('Added to '+DOW[fromKey(day).getDay()]+' '+meal.toLowerCase());render()};
+  const add=id=>{if(oid){const o=findOcc(oid);if(!o){toast('That occasion is no longer on the plan');return}(S.box.plan[o.day]=S.box.plan[o.day]||[]).push({id,meal:course,oid});persist();w.remove();toast('Added to '+o.name);render();return}
+    (S.box.plan[day]=S.box.plan[day]||[]).push({id,meal});persist();w.remove();toast('Added to '+DOW[fromKey(day).getDay()]+' '+meal.toLowerCase());render()};
   w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.day){day=b.dataset.day;$$('[data-day]',w).forEach(x=>x.setAttribute('aria-pressed',x===b))}
+    if(b.dataset.day){day=b.dataset.day;oid=null;$$('[data-day]',w).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('[data-oid]',w).forEach(x=>x.setAttribute('aria-pressed','false'));$('#mlab',w).textContent='Which meal?';$('#mseg',w).innerHTML=segHtml()}
+    if(b.dataset.oid){oid=b.dataset.oid;$$('[data-oid]',w).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('[data-day]',w).forEach(x=>x.setAttribute('aria-pressed','false'));$('#mlab',w).textContent='Which course?';$('#mseg',w).innerHTML=segHtml()}
     if(b.dataset.meal){meal=b.dataset.meal;$$('[data-meal]',w).forEach(x=>x.setAttribute('aria-pressed',x===b))}
-    if(b.dataset.pick)add(b.dataset.pick);
+    if(b.dataset.course){course=b.dataset.course;$$('[data-course]',w).forEach(x=>x.setAttribute('aria-pressed',x===b))}
     if(b.hasAttribute('data-ok'))add(fixedRecipe.id)});
-  if(!fixedRecipe){const pq=$('#pq',w),res=$('#pres',w);const draw=()=>{const q=pq.value.trim().toLowerCase();let list=sortRecipes(S.box.recipes);if(q)list=list.filter(r=>r.name.toLowerCase().includes(q)).sort((a,b)=>(b.name.toLowerCase().startsWith(q))-(a.name.toLowerCase().startsWith(q)));
-    else{const favs=list.filter(r=>r.fav);list=favs.length?favs:list}
-    res.innerHTML=list.slice(0,8).map(r=>`<li><button type="button" data-pick="${esc(r.id)}"><span class="sw2 ${tagClass(mainTag(r))}"></span>${esc(r.name)}</button></li>`).join('')||'<li class="subtle">No recipes match that name.</li>'};
-    pq.addEventListener('input',draw);draw();setTimeout(()=>pq.focus(),30)}}
+  if(!fixedRecipe)recipePicker(w,add)}
+/* add dishes to an occasion. The dialog stays open so you can build the whole menu at once. */
+function occDishDialog(oid){const o=findOcc(oid);if(!o)return;let course='Main';
+  const w=openDlg(`<h2>Add dishes</h2><p><b>${esc(o.name)}</b>, ${esc(dayLabel(o.day))}</p>
+<p class="lblp" id="clab">Which course?</p><div class="seg" role="group" aria-labelledby="clab">${COURSES.map(m=>`<button type="button" data-course="${m}" aria-pressed="${m===course}">${m}</button>`).join('')}</div>
+<label class="lblp" for="pq">Find a recipe</label><input class="in" id="pq" placeholder="Start typing a recipe name" autocomplete="off"><ul class="pick" id="pres"></ul>
+<p class="subtle" style="margin:0">Tap each recipe you want. Pick the course first, then the recipe.</p>
+<div class="acts"><button class="btn primary" data-close>Done</button></div>`);
+  w.addEventListener('click',e=>{const b=e.target.closest('[data-course]');if(!b)return;course=b.dataset.course;$$('[data-course]',w).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  const mark=id=>{const d=occDishes(o.day,oid).find(e=>e.id===id);return d?'Added as '+(d.meal||'dish').toLowerCase():''};
+  let draw=null;draw=recipePicker(w,id=>{const cur=findOcc(oid);if(!cur){w.remove();return}if(occDishes(cur.day,oid).some(e=>e.id===id)){toast('Already on the menu. Tap × on the meal plan to take it off.');return}
+    (S.box.plan[cur.day]=S.box.plan[cur.day]||[]).push({id,meal:course,oid});persist();toast(byId(id).name+' added as '+course.toLowerCase());render();draw()},mark)}
+function occDialog(opts){const ex=opts.oid?findOcc(opts.oid):null;const ws=S.week||weekStart(new Date());const tk=dkey(new Date());
+  const startDay=opts.day||([...Array(7)].map((_,k)=>dkey(addDays(ws,k))).includes(tk)?tk:dkey(ws));
+  const o=ex||{kind:'Holiday',meal:'Dinner',day:startDay};let kind=o.kind||'Other',meal=o.meal||'Dinner';
+  const w=openDlg(`<h2>${ex?'Edit special occasion':'Plan a special occasion'}</h2>
+<p class="lblp" id="oklab">What kind?</p><div class="seg" role="group" aria-labelledby="oklab">${OCC_KINDS.map(([k])=>`<button type="button" data-kind="${k}" aria-pressed="${k===kind}">${k}</button>`).join('')}</div>
+<label class="lblp" for="oName">Name</label><input class="in" id="oName" value="${esc(o.name||'')}" placeholder="${esc(occKind(kind)[2])}" autocomplete="off" maxlength="80">
+<div class="occ-row"><div><label class="lblp" for="oDay">Date</label><input class="in" type="date" id="oDay" value="${esc(o.day)}"></div><div><label class="lblp" for="oTime">Time <span>(optional)</span></label><input class="in" id="oTime" value="${esc(o.time||'')}" placeholder="Like 6:30 PM" autocomplete="off" maxlength="30"></div></div>
+<p class="lblp" id="omlab">Which meal?</p><div class="seg" role="group" aria-labelledby="omlab">${OCC_MEALS.map(m=>`<button type="button" data-meal="${m}" aria-pressed="${m===meal}">${m}</button>`).join('')}</div>
+<label class="lblp" for="oGuests">How many people? <span>(optional)</span></label><input class="in" id="oGuests" type="number" inputmode="numeric" min="1" max="500" value="${o.guests||''}" placeholder="Like 12">
+<p class="subtle" style="margin:-6px 0 0">When you tap Shop for it, the shopping list makes enough of each dish for this many people.</p>
+<label class="lblp" for="oNotes">Notes <span>(optional)</span></label><textarea class="in" id="oNotes" placeholder="Who’s coming, who’s bringing what, where it is" maxlength="1000">${esc(o.notes||'')}</textarea>
+<p class="subtle" id="oMsg" role="alert" style="margin:0;color:var(--red)"></p>
+<div class="acts">${ex?`<button class="btn danger" data-del style="margin-right:auto">${I.trash}Remove</button>`:''}<button class="btn" data-close>Cancel</button><button class="btn primary" data-ok>${ex?'Save changes':'Add to plan'}</button></div>`);
+  const nameIn=$('#oName',w);
+  w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.kind){kind=b.dataset.kind;nameIn.placeholder=occKind(kind)[2];$$('[data-kind]',w).forEach(x=>x.setAttribute('aria-pressed',x===b))}
+    if(b.dataset.meal){meal=b.dataset.meal;$$('[data-meal]',w).forEach(x=>x.setAttribute('aria-pressed',x===b))}
+    if(b.hasAttribute('data-del')){const before=JSON.stringify(S.box.plan);const arr=S.box.plan[ex.day]||[];S.box.plan[ex.day]=arr.filter(e=>!(isOcc(e)&&e.occasion.id===ex.id)&&e.oid!==ex.id);if(!S.box.plan[ex.day].length)delete S.box.plan[ex.day];
+      persist();w.remove();toast(ex.name+' removed from the plan',{label:'Undo',fn:()=>{S.box.plan=JSON.parse(before);persist();render()}});render()}
+    if(b.hasAttribute('data-ok'))save()});
+  const save=()=>{const day=$('#oDay',w).value;if(!/^\d{4}-\d{2}-\d{2}$/.test(day)){$('#oMsg',w).textContent='Pick a date first.';$('#oDay',w).focus();return}
+    const g=parseInt($('#oGuests',w).value,10);const occ={id:ex?ex.id:'o-'+uid(),name:nameIn.value.trim()||occName(kind,meal),kind,meal};
+    const t=$('#oTime',w).value.trim(),n=$('#oNotes',w).value.trim();if(t)occ.time=t;if(g>0)occ.guests=Math.min(g,500);if(n)occ.notes=n;
+    if(ex&&ex.day!==day){const src=S.box.plan[ex.day]||[];const moving=src.filter(e=>(isOcc(e)&&e.occasion.id===ex.id)||e.oid===ex.id);
+      S.box.plan[ex.day]=src.filter(e=>!moving.includes(e));if(!S.box.plan[ex.day].length)delete S.box.plan[ex.day];
+      const dest=S.box.plan[day]=S.box.plan[day]||[];moving.forEach(e=>dest.push(isOcc(e)?{occasion:occ}:e))}
+    else if(ex){const arr=S.box.plan[ex.day];const i=arr.findIndex(e=>isOcc(e)&&e.occasion.id===ex.id);arr[i]={occasion:occ}}
+    else (S.box.plan[day]=S.box.plan[day]||[]).push({occasion:occ});
+    persist();w.remove();S.week=weekStart(fromKey(day));
+    if(ex)toast('Changes saved');else toast(occ.name+' added to '+dayLabel(day),{label:'Add dishes',fn:()=>occDishDialog(occ.id)});
+    render();requestAnimationFrame(()=>{const el=document.getElementById('day-'+day);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'nearest'})})};
+  w.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();save()}});
+  setTimeout(()=>nameIn.focus(),30)}
 
 /* ---------- import ---------- */
 const UNITMAP=[[/^(cups?|c\.?)$/i,'cup'],[/^(tablespoons?|tbsps?\.?|tbls?\.?|tblsp\.?|T)$/,'Tbsp'],[/^(teaspoons?|tsps?\.?|t)$/,'tsp'],[/^(ounces?|oz\.?)$/i,'oz'],[/^(fl\.? ?oz\.?|fluid ounces?)$/i,'fl oz'],[/^(pounds?|lbs?\.?)$/i,'lb'],
@@ -1840,7 +1945,7 @@ async function runSync(interactive){if(!SY.st||SY.busy)return;if(!navigator.onLi
   }catch(e){if(e instanceof AuthNeeded||String(e.message).includes('needs click')||String(e.message).includes('popup'))setSync('signin');else{setSync('error','Sync ran into a problem: '+String(e.message||e).slice(0,140));console.error(e)}}
   finally{SY.busy=false;SY.gesture=false}}
 /* conflicts */
-function diffRows(c){const a=c.local,b=c.remote;if(c.kind!=='recipe'){const cnt=d=>c.kind==='plan'?Object.values(d||{}).reduce((n,x)=>n+x.length,0)+' planned meals':((d&&d.recipes||[]).length+' recipes, '+((d&&d.extra)||[]).length+' extra items');return [['Contents',a?cnt(a):'Deleted',b?cnt(b):'Deleted']]}
+function diffRows(c){const a=c.local,b=c.remote;if(c.kind!=='recipe'){const cnt=d=>c.kind==='plan'?(()=>{let m=0,o=0;Object.values(d||{}).forEach(x=>(Array.isArray(x)?x:[]).forEach(e=>isOcc(e)?o++:m++));return m+' planned meals'+(o?', '+o+(o===1?' special occasion':' special occasions'):'')})():((d&&d.recipes||[]).length+' recipes, '+((d&&d.extra)||[]).length+' extra items');return [['Contents',a?cnt(a):'Deleted',b?cnt(b):'Deleted']]}
   if(!a||!b)return [['Recipe',a?'Still here, with changes':'Deleted on this device',b?'Still there, with changes':'Deleted on the other device']];
   const rows=[];const f=(lab,x,y)=>{if(sj(x)!==sj(y))rows.push([lab,x==null||x===''?'(empty)':x,y==null||y===''?'(empty)':y])};
   f('Name',a.name,b.name);f('Description',a.desc,b.desc);f('Servings',a.serv,b.serv);f('Total time',a.min?fmtMin(a.min):'',b.min?fmtMin(b.min):'');f('Difficulty',a.diff?DIFF[a.diff-1]:'',b.diff?DIFF[b.diff-1]:'');f('Categories',(a.tags||[]).join(', '),(b.tags||[]).join(', '));f('From',a.src,b.src);f('Favorite',a.fav?'Yes':'No',b.fav?'Yes':'No');
@@ -1905,8 +2010,15 @@ document.addEventListener('click',e=>{if(!e.target.closest('.cartwrap'))closeCar
   else if(a==='addplan'&&r){planDialog({id:r.id})}
   else if(a==='planadd'){planDialog({day:v})}
   else if(a==='plandel'){const [k,ix]=v.split('|');S.box.plan[k].splice(+ix,1);if(!S.box.plan[k].length)delete S.box.plan[k];persist();render()}
+  else if(a==='occnew'){occDialog({day:v||null})}
+  else if(a==='occedit'){occDialog({oid:v})}
+  else if(a==='occdish'){occDishDialog(v)}
+  else if(a==='occgo'){S.week=weekStart(fromKey(v));render();requestAnimationFrame(()=>{const el=document.getElementById('day-'+v);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})})}
+  else if(a==='occshop'){const o=findOcc(v);if(!o)return;const before=JSON.stringify(S.box.shop);const ids=[...new Set(occDishes(o.day,o.id).map(e=>e.id))];
+    ids.forEach(id=>{const r2=byId(id);addToShop(id,o.guests&&r2.serv?o.guests:r2.serv)});
+    toast(`${ids.length} ${ids.length===1?'dish':'dishes'} for ${o.name} added to your shopping list`,{label:'Undo',fn:()=>{S.box.shop=JSON.parse(before);persist();render()}});render()}
   else if(a==='wk'){S.week=+v===0?weekStart(new Date()):addDays(S.week||weekStart(new Date()),+v);render()}
-  else if(a==='planshop'){const ws=S.week||weekStart(new Date());const want={};for(let k=0;k<7;k++)(S.box.plan[dkey(addDays(ws,k))]||[]).forEach(e=>{const r2=byId(e.id);if(r2)want[e.id]=(want[e.id]||0)+(r2.serv||1)});
+  else if(a==='planshop'){const ws=S.week||weekStart(new Date());const want={};for(let k=0;k<7;k++){const arr=S.box.plan[dkey(addDays(ws,k))]||[];const gu={};arr.forEach(e=>{if(isOcc(e)&&e.occasion.guests)gu[e.occasion.id]=e.occasion.guests});arr.forEach(e=>{const r2=byId(e.id);if(r2)want[e.id]=(want[e.id]||0)+(e.oid&&gu[e.oid]&&r2.serv?gu[e.oid]:(r2.serv||1))})}
     let added=0,had=0;Object.entries(want).forEach(([id,sv])=>{const ex=S.box.shop.recipes.find(x=>x.id===id);const r2=byId(id);if(ex){if((ex.serv||0)>=sv&&r2.serv)had++;else{ex.serv=r2.serv?sv:null;added++}}else{S.box.shop.recipes.push({id,serv:r2.serv?sv:null});added++}});persist();
     toast(added?`${added} ${added===1?'recipe':'recipes'} added to your shopping list${had?`, ${had} already there`:''}`:'Everything this week is already on your shopping list');render()}
   else if(a==='shopcheck'){const k=v;if(b.checked)S.box.shop.checked[k]=true;else delete S.box.shop.checked[k];persist();const cw=$('.cartwrap:not(.syncwrap-outer)');if(cw)cw.innerHTML=cartButton(route().name==='shop');const sl=$('#shopLeft');if(sl){const its=shopItems();const vis=its.filter(i=>!S.box.shop.removed[i.key]);sl.textContent=`${vis.filter(i=>!S.box.shop.checked[i.key]).length} of ${vis.length} items left to get.`}return}
