@@ -252,6 +252,82 @@ main{padding:30px 0 72px}
 .shopick input{width:22px;height:22px;flex:none}
 .shopick span{display:flex;flex-direction:column}.shopick small{font-family:var(--type);font-size:12px;color:var(--muted)}
 .chk{display:flex;align-items:flex-start;gap:10px;cursor:pointer}.chk input{width:20px;height:20px;flex:none;margin-top:2px}.chk[hidden]{display:none}
+/* calendar: month, week, day */
+.occmark{display:inline-flex;align-items:center;gap:5px;max-width:100%;min-height:32px;padding:2px 10px 2px 8px;border:1.5px solid var(--of);border-radius:3px;background:var(--ob);color:var(--of);font-family:var(--type);font-size:13px;font-weight:700;cursor:pointer;text-align:left}
+.occmark span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.occmark:hover span{text-decoration:underline}
+.occmark.sm{min-height:26px;padding:1px 6px;font-size:12px;gap:3px}
+.occmark.sm svg{width:13px;height:13px}
+.occrow{display:flex;flex-wrap:wrap;gap:6px}.occrow.big{margin-bottom:16px}.occrow.big .occmark{min-height:40px;font-size:15px;padding:4px 14px 4px 10px}
+.occ.flash{outline:4px solid var(--red);outline-offset:3px;transition:outline-color 1.2s}
+.month{background:var(--paper);border-radius:4px;box-shadow:var(--lift);overflow:hidden}
+.mhead,.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.mhead div{padding:8px 10px;font-family:var(--type);font-weight:700;font-size:13px;color:var(--muted);background:var(--slate);border-bottom:2px solid var(--red)}
+.mhead .s{display:none}
+.mc{min-height:118px;padding:6px 6px 8px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:4px;cursor:pointer;min-width:0}
+.mc:nth-child(7n){border-right:0}
+.mc:hover{background:var(--paper-2,rgba(0,0,0,.02))}
+.mc.out{background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(0,0,0,.025) 6px 12px)}.mc.out .mc-n{color:var(--muted);font-weight:400}
+.mc.past:not(.out) .mc-list{opacity:.8}
+.mc-n{align-self:flex-start;min-width:32px;height:32px;padding:0 6px;border:0;border-radius:16px;background:transparent;font-family:var(--type);font-weight:700;font-size:15px;color:var(--ink);cursor:pointer}
+.mc.today .mc-n{background:var(--red);color:var(--on-red)}
+.mc-n:hover{text-decoration:underline}
+.mc-occ{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mc-list{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mc-list span{display:block;padding:1px 6px;border-radius:3px;background:var(--tb);color:var(--tf);font-size:13px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc-list b{font-family:var(--type);font-size:11px;margin-right:5px;opacity:.75}
+.mc-list .more{background:none;color:var(--muted);font-family:var(--type);font-size:12px;padding:0 6px}
+.mc-dots{display:none;flex-wrap:wrap;gap:3px;padding:0 4px}.mc-dots i{width:8px;height:8px;border-radius:50%;background:var(--tf)}
+.mnote{margin:12px 0 0}
+.wgrid{background:var(--paper);border-radius:4px;box-shadow:var(--lift);overflow:hidden}
+.wg-row{display:grid;grid-template-columns:84px repeat(7,minmax(0,1fr))}
+.wg-row+.wg-row{border-top:1px solid var(--rule)}
+.wg-corner,.wg-h{background:var(--slate);border-bottom:2px solid var(--red)}
+.wg-h{padding:6px 6px 8px;border-left:1px solid var(--rule);display:flex;flex-direction:column;gap:4px;min-width:0}
+.wg-h.today{background:var(--butter)}
+.wg-day{display:flex;flex-direction:column;align-items:flex-start;border:0;background:none;padding:2px 4px;cursor:pointer;text-align:left;color:var(--ink)}
+.wg-day b{font-family:var(--hand);font-size:26px;line-height:1}.wg-day span{font-family:var(--type);font-size:12px;color:var(--muted)}
+.wg-day:hover b{text-decoration:underline}
+.wg-h.today .wg-day span{color:var(--butter-f);font-weight:700}
+.wg-occ{display:flex;flex-direction:column;gap:3px;min-width:0}
+.wg-slot{padding:10px 8px;font-family:var(--type);font-weight:700;font-size:13px;color:var(--muted)}
+.wg-c{border-left:1px solid var(--rule);padding:6px;min-height:64px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.wg-c.today{background:rgba(255,214,102,.12)}
+.wg-c ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.wg-c .meal{padding:3px 0 3px 7px;font-size:14px}
+.wg-c .meal a,.wg-c .meal .dt{overflow-wrap:anywhere}
+.wg-c .meal button{width:28px;height:28px;font-size:17px;grid-row:1}
+.wg-add{align-self:flex-start;margin-top:auto;width:32px;height:32px;display:grid;place-items:center;border:1.5px dashed var(--rule-2);border-radius:3px;background:transparent;color:var(--muted);cursor:pointer;opacity:.7}
+.wg-add:hover,.wg-add:focus-visible{opacity:1;border-color:var(--ink);color:var(--ink)}
+.wg-add svg{width:16px;height:16px}
+.wlist{display:none;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.linkish{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}.linkish:hover{text-decoration:underline}
+.dayview{background:var(--paper);border-radius:4px;box-shadow:var(--lift);overflow:hidden}
+.dslot{display:grid;grid-template-columns:190px 1fr;border-bottom:1px solid var(--rule)}
+.dslot:last-child{border-bottom:0}
+.dslot h2{margin:0;padding:16px 18px;font-family:var(--hand);font-weight:700;font-size:28px;line-height:1.1;background:var(--slate);border-right:2px solid var(--red)}
+.dslot-b{padding:12px 16px;display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.dslot-b ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-width:560px}
+.dslot-b .addmeal{margin-top:0}
+.otherday{display:flex;flex-direction:column;gap:6px;max-width:260px}
+@media (max-width:860px){.wgrid{display:none}.wlist{display:grid}}
+@media (max-width:640px){.mc{min-height:64px;padding:4px 2px;align-items:center}.mc-list{display:none}.mc-dots{display:flex;justify-content:center}.mc-n{min-width:28px;height:28px;font-size:14px;align-self:center}.mhead div{padding:6px 0;text-align:center}.mhead .l{display:none}.mhead .s{display:inline}
+  .mc-occ .occmark{padding:0;min-height:20px;width:22px;justify-content:center}.mc-occ .occmark span{display:none}
+  .dslot{grid-template-columns:1fr}.dslot h2{border-right:0;border-bottom:2px solid var(--red);padding:10px 14px;font-size:24px}}
+/* printed month and day */
+.pp-oc{display:flex;flex-wrap:wrap;gap:4pt 10pt;font-family:var(--type);font-weight:700;font-size:9pt;color:#8E221D;padding-top:7pt}
+.pp-day .pp-oc+.pp-ml{padding-top:3pt}
+.pp-ml b{width:1.2in}
+.pp-dayv .pp-day{grid-template-columns:1.9in 1fr;min-height:.9in}.pp-dayv .pp-dn{font-size:18pt}
+.pp-blank{border-bottom:1px solid #bbb;height:18pt;margin-right:.3in}
+.pp-mo h1{font-size:30pt;margin-bottom:6pt}
+.pp-mgrid{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:auto repeat(var(--w),1fr);height:6.25in;border-top:1px solid #000;border-left:1px solid #000}
+.pp-mh{font-family:var(--type);font-weight:700;font-size:8.5pt;text-transform:uppercase;padding:3pt 4pt;border-right:1px solid #000;border-bottom:1px solid #000;background:#eee}
+.pp-mc{border-right:1px solid #000;border-bottom:1px solid #000;padding:3pt 4pt;overflow:hidden;font-size:8pt;line-height:1.25}
+.pp-mc.out{background:#f4f4f4}
+.pp-mn{display:block;font-family:var(--type);font-weight:700;font-size:10pt;margin-bottom:2pt}
+.pp-mc .pp-oc{padding:0 0 2pt;font-size:7.5pt}
+.pp-me{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pp-me b{font-family:var(--type);font-size:7pt;color:#555}
 /* printed meal plan and occasion menus */
 #planprint{display:none}
 .pp{font-family:var(--body);color:#000;font-size:12pt}
@@ -1369,7 +1445,7 @@ const TOUR=()=>[
   {c:'tg2',ic:I.search,t:'Finding a recipe',p:'Flip through the letter tabs just like a real recipe box, or pick a category. The search box looks through ingredients too, so typing “chicken” finds every chicken dish.'},
   {c:'tg6',ic:I.plus,t:'Adding recipes',p:'Tap <b>Add recipe</b> to type one in. You can also bring one in from a website, scan it from a cookbook with your camera, or add a file someone sent you.'},
   {c:'tg3',ic:I.pot,t:'Cooking',p:'Open a recipe and tap <b>Start cooking</b>. You get one big step at a time, with timers you can start with a tap. Turn on <b>Read aloud</b> and Recipe Box reads each step to you.'},
-  {c:'tg4',ic:I2.cal,t:'Planning and shopping',p:'Add recipes to your <b>Meal plan</b> for the week, or plan a <b>special occasion</b> like a holiday dinner with who’s making each dish. Recipe Box builds your shopping list, and you can print the week or a menu. Not sure what to cook? <b>What can I make?</b> on the main page shows recipes that use what you already have.'},
+  {c:'tg4',ic:I2.cal,t:'Planning and shopping',p:'Plan meals and snacks on your <b>Meal plan</b> calendar, or plan a <b>special occasion</b> like a holiday dinner with who’s making each dish. Recipe Box builds your shopping list, and you can print the week or a menu. Not sure what to cook? <b>What can I make?</b> on the main page shows recipes that use what you already have.'},
   {c:'tg7',ic:I.gear,t:'Keeping your recipes safe',p:'The settings button has backups, sync, text size, and <b>Recently deleted</b>. If you delete a recipe by mistake, you have 30 days to put it back. The <b>?</b> button opens the help guide anytime.'}];
 function tourDlg(){const T=TOUR();let k=0;$$('.scrim').forEach(x=>x.remove());const w=document.createElement('div');w.className='scrim';document.body.appendChild(w);
   const done=()=>{lsSet('rb-tour','done');w.remove()};
@@ -1433,7 +1509,7 @@ const weekStart=d=>addDays(new Date(d.getFullYear(),d.getMonth(),d.getDate()),-d
 const DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const short=d=>MON[d.getMonth()]+' '+d.getDate();
-const MEALS=['Breakfast','Lunch','Dinner','Other'];
+const MEALS=['Breakfast','Morning snack','Lunch','Afternoon snack','Dinner','Evening snack','Other'];
 
 /* ---------- shopping list ---------- */
 const AISLES=[
@@ -1496,22 +1572,8 @@ const occWhen=o=>[o.meal,o.time].filter(Boolean).join(', ');
 const dayLabel=k=>{const d=fromKey(k);return DOW[d.getDay()].slice(0,3)+' '+short(d)+(d.getFullYear()!==new Date().getFullYear()?', '+d.getFullYear():'')};
 const longDay=k=>fromKey(k).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
 const people=n=>n+' '+(n===1?'person':'people');
-function planTabs(on){const n=allOccasions().filter(o=>o.day>=dkey(new Date())).length;
-  return `<div class="plan-tabs"><nav class="ptabs" aria-label="Meal plan views"><a href="#/plan" ${on==='week'?'aria-current="page"':''}>${I2.cal}Weekly plan</a><a href="#/plan/occasions" ${on==='occ'?'aria-current="page"':''}>${STAR}Special occasions${n?`<span class="pcount" aria-label="${n} coming up">${n}</span>`:''}</a></nav><button class="btn small" data-act="planprint">${I.print}Print</button></div>`}
-function viewPlan(){if(route().id==='occasions')return viewOccasions();
-  const ws=S.week||weekStart(new Date());S.week=ws;const today=dkey(new Date());const days=[...Array(7)].map((_,k)=>addDays(ws,k));const ids=occIds();const inOcc=e=>!!(e.oid&&ids.has(e.oid));
-  const weekIds=[];days.forEach(d=>(S.box.plan[dkey(d)]||[]).forEach(e=>{if(byId(e.id)&&!inOcc(e))weekIds.push(e)}));
-  return `<div class="plan-head"><h1>Meal plan</h1><div class="actions"><button class="btn icon-btn" data-act="wk" data-v="-7" aria-label="Previous week">${I.prev}</button><div class="wkname"><b>${short(days[0])} to ${short(days[6])}</b>${dkey(ws)===dkey(weekStart(new Date()))?'<span>This week</span>':`<button class="linkbtn" data-act="wk" data-v="0">Back to this week</button>`}</div><button class="btn icon-btn" data-act="wk" data-v="7" aria-label="Next week">${I.next}</button></div></div>
-${planTabs('week')}
-<div class="week">${days.map(d=>{const k=dkey(d);const ents=(S.box.plan[k]||[]).map((e,ix)=>({...e,ix})).filter(e=>byId(e.id)&&!inOcc(e)).sort((a,b)=>MEALS.indexOf(a.meal)-MEALS.indexOf(b.meal));
-  return `<section class="day ${k===today?'today':''}" aria-label="${DOW[d.getDay()]} ${short(d)}"><div class="band"><h2>${DOW[d.getDay()]}</h2><span>${short(d)}${k===today?', today':''}</span></div><div class="day-body">
-${ents.length?`<ul>${ents.map(e=>{const r=byId(e.id);return `<li class="meal ${tagClass(mainTag(r))}"><span class="mlabel">${esc(e.meal)}</span><a href="#/r/${encodeURIComponent(r.id)}">${esc(r.name)}</a><button type="button" data-act="plandel" data-v="${k}|${e.ix}" aria-label="Remove ${esc(r.name)} from ${DOW[d.getDay()]}">×</button></li>`}).join('')}</ul>`:'<p class="subtle nothing">Nothing planned</p>'}
-<button class="btn small addmeal" data-act="planadd" data-v="${k}">${I.plus}Add a recipe</button></div></section>`}).join('')}</div>
-<div class="actions" style="margin-top:22px">${weekIds.length?`<button class="btn primary" data-act="planshop">${I2.cart}Add this week to the shopping list</button>`:''}</div>`}
 function viewOccasions(){const today=dkey(new Date());const all=allOccasions();const up=all.filter(o=>o.day>=today),past=all.filter(o=>o.day<today).reverse();
-  return `<div class="plan-head"><h1>Meal plan</h1></div>
-${planTabs('occ')}
-<div class="occ-top"><button class="btn primary" data-act="occnew" data-v="">${STAR}Plan a special occasion</button><p class="subtle">Holidays, birthdays, business brunches, and other big meals. Each one gets its own menu, and you can write down who’s making each dish.</p></div>
+  return `<div class="occ-top"><button class="btn primary" data-act="occnew" data-v="">${STAR}Plan a special occasion</button><p class="subtle">Holidays, birthdays, business brunches, and other big meals. Each one gets its own menu, and you can write down who’s making each dish.</p></div>
 ${up.length?`<div class="occ-grid">${up.map(occCard).join('')}</div>`:`<div class="empty"><p>No special occasions coming up. Tap <b>Plan a special occasion</b> to start one.</p></div>`}
 ${past.length?`<div class="occ-past"><button type="button" class="linkbtn" data-act="occpast" aria-expanded="${!!S.pastOpen}">${S.pastOpen?'Hide':'Show'} past occasions (${past.length})</button>${S.pastOpen?`<div class="occ-grid">${past.map(occCard).join('')}</div>`:''}</div>`:''}`}
 function occCard(o){const kd=occKind(o.kind);const k=o.day;const dishes=occDishes(k,o.id);const when=occWhen(o);const hasRec=dishes.some(e=>byId(e.id));
@@ -1520,30 +1582,129 @@ function occCard(o){const kd=occKind(o.kind);const k=o.day;const dishes=occDishe
 ${o.notes?`<p class="occ-notes">${esc(o.notes)}</p>`:''}
 ${dishes.length?`<ul class="dishes">${dishes.map(e=>{const r=byId(e.id);const nm=dishName(e);return `<li class="meal dish ${r?tagClass(mainTag(r)):'tg8'}"><span class="mlabel">${esc(e.meal||'Dish')}</span>${r?`<a href="#/r/${encodeURIComponent(r.id)}">${esc(nm)}</a>`:`<span class="dt">${esc(nm)}</span>`}<button type="button" class="who${e.by?' set':''}" data-act="occwho" data-v="${k}|${e.ix}" aria-label="${e.by?`${esc(e.by)} is making ${esc(nm)}. Change`:`Choose who’s making ${esc(nm)}`}">${PERSON}<span>${e.by?esc(e.by):'Who’s making it?'}</span></button><button type="button" class="del" data-act="plandel" data-v="${k}|${e.ix}" aria-label="Remove ${esc(nm)} from ${esc(o.name)}">×</button></li>`}).join('')}</ul>`:'<p class="subtle nothing">No dishes yet</p>'}
 <div class="occ-acts"><button class="btn small" data-act="occdish" data-v="${esc(o.id)}">${I.plus}Add a dish</button>${hasRec?`<button class="btn small" data-act="occshop" data-v="${esc(o.id)}">${I2.cart}Shop for it</button>`:''}<button class="btn small" data-act="occprint" data-v="${esc(o.id)}">${I.print}Print</button></div></section>`}
+/* ---- calendar views: month, week, day. Past days stay on the calendar as a record of what you ate. ---- */
+const SLOTS=['Breakfast','Morning snack','Lunch','Afternoon snack','Dinner','Evening snack'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const PVIEWS=['month','week','day','occasions'];
+const slotShort=m=>/snack$/i.test(m||'')?'Snack':(m||'Other');
+const slotKey=e=>SLOTS.includes(e.meal)?e.meal:'Other';
+const slotOrder=m=>{const i=MEALS.indexOf(m);return i<0?MEALS.length:i};
+const todayD=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const pdate=()=>S.pd||(S.pd=todayD());
+function planView(){const id=route().id;if(PVIEWS.includes(id))return id;const l=lsGet('rb-plan-view');return PVIEWS.includes(l)?l:'week'}
+/* everyday entries for a day: recipes or typed items, not dishes that belong to a special occasion */
+function dayEntries(k,ids){return (S.box.plan[k]||[]).map((e,ix)=>({...e,ix})).filter(e=>e&&!isOcc(e)&&!(e.oid&&ids.has(e.oid))&&(byId(e.id)||(!e.id&&e.t&&!e.oid))).sort((a,b)=>slotOrder(a.meal)-slotOrder(b.meal))}
+function occByDay(){const m={};allOccasions().forEach(o=>(m[o.day]=m[o.day]||[]).push(o));return m}
+const entName=e=>byId(e.id)?byId(e.id).name:(e.t||'');
+const entTag=e=>byId(e.id)?tagClass(mainTag(byId(e.id))):'tg8';
+function mealChip(e,k,label){const r=byId(e.id);const nm=entName(e);const d=fromKey(k);
+  return `<li class="meal ${entTag(e)}">${label?`<span class="mlabel">${esc(label)}</span>`:''}${r?`<a href="#/r/${encodeURIComponent(r.id)}">${esc(nm)}</a>`:`<span class="dt">${esc(nm)}</span>`}<button type="button" data-act="plandel" data-v="${k}|${e.ix}" aria-label="Remove ${esc(nm)} from ${DOW[d.getDay()]} ${esc((e.meal||'').toLowerCase())}">×</button></li>`}
+const occMarks=(os,cls)=>os.map(o=>`<button type="button" class="occmark k-${occKind(o.kind)[1]}${cls?' '+cls:''}" data-act="occopen" data-v="${esc(o.id)}" title="${esc(o.name)}" aria-label="${esc(o.name)}. Open this special occasion">${STAR}<span>${esc(o.name)}</span></button>`).join('');
+function planHead(view){let title='',sub='',unit=view;const d=pdate(),t=todayD();
+  if(view==='month'){title=MONL[d.getMonth()]+' '+d.getFullYear();sub=d.getMonth()===t.getMonth()&&d.getFullYear()===t.getFullYear()?'This month':''}
+  else if(view==='week'){const ws=weekStart(d),we=addDays(ws,6);title=short(ws)+' to '+short(we)+(we.getFullYear()!==t.getFullYear()?', '+we.getFullYear():'');sub=dkey(ws)===dkey(weekStart(t))?'This week':''}
+  else if(view==='day'){title=DOW[d.getDay()]+', '+short(d)+(d.getFullYear()!==t.getFullYear()?', '+d.getFullYear():'');const diff=Math.round((d-t)/864e5);sub=diff===0?'Today':diff===-1?'Yesterday':diff===1?'Tomorrow':''}
+  const back=view==='day'?'Go to today':'Go to this '+unit;
+  return `<div class="plan-head"><h1>Meal plan</h1>${view==='occasions'?'':`<div class="actions"><button class="btn icon-btn" data-act="pnav" data-v="-1" aria-label="Previous ${unit}">${I.prev}</button><div class="wkname"><b>${esc(title)}</b>${sub?`<span>${sub}</span>`:`<button class="linkbtn" data-act="pnav" data-v="0">${back}</button>`}</div><button class="btn icon-btn" data-act="pnav" data-v="1" aria-label="Next ${unit}">${I.next}</button></div>`}</div>`}
+function planTabs(on){const n=allOccasions().filter(o=>o.day>=dkey(new Date())).length;const tab=(id,label,ic)=>`<a href="#/plan/${id}" ${on===id?'aria-current="page"':''}>${ic||''}${label}</a>`;
+  return `<div class="plan-tabs"><nav class="ptabs" aria-label="Meal plan views">${tab('month','Month')}${tab('week','Week')}${tab('day','Day')}${tab('occasions',`Special occasions${n?`<span class="pcount" aria-label="${n} coming up">${n}</span>`:''}`,STAR)}</nav><button class="btn small" data-act="planprint">${I.print}Print</button></div>`}
+function viewPlan(){const v=planView();lsSet('rb-plan-view',v);
+  return planHead(v)+planTabs(v)+(v==='month'?viewMonth():v==='day'?viewDay():v==='occasions'?viewOccasions():viewWeek())}
+/* shopping button for a run of days. Only today and later count, since past days are already eaten. */
+function shopBtn(start,n,label){const ids=occIds();const t=dkey(new Date());let any=false;for(let i=0;i<n;i++){const k=dkey(addDays(start,i));if(k>=t&&dayEntries(k,ids).some(e=>byId(e.id)))any=true}
+  return any?`<div class="actions" style="margin-top:22px"><button class="btn primary" data-act="planshop" data-v="${dkey(start)}|${n}">${I2.cart}${label}</button></div>`:''}
+function viewMonth(){const d=pdate();const first=new Date(d.getFullYear(),d.getMonth(),1);const start=weekStart(first);const last=new Date(d.getFullYear(),d.getMonth()+1,0);const weeks=Math.ceil((last.getDate()+first.getDay())/7);
+  const today=dkey(new Date());const ids=occIds();const occ=occByDay();const MAX=4;
+  const cells=[...Array(weeks*7)].map((_,i)=>{const x=addDays(start,i);const k=dkey(x);const out=x.getMonth()!==d.getMonth();const ents=dayEntries(k,ids);const os=occ[k]||[];
+    const lbl=`${DOW[x.getDay()]}, ${MONL[x.getMonth()]} ${x.getDate()}${k===today?', today':''}${ents.length?`, ${ents.length} planned`:''}${os.length?`, ${os.length} special ${os.length===1?'occasion':'occasions'}`:''}`;
+    return `<div class="mc${out?' out':''}${k===today?' today':''}${k<today?' past':''}" data-act="pday" data-v="${k}"><button type="button" class="mc-n" data-act="pday" data-v="${k}" aria-label="${esc(lbl)}. Open this day">${x.getDate()}</button>${os.length?`<div class="mc-occ">${occMarks(os,'sm')}</div>`:''}
+<div class="mc-list" aria-hidden="true">${ents.slice(0,MAX).map(e=>`<span class="${entTag(e)}"><b>${slotShort(e.meal).charAt(0)}</b>${esc(entName(e))}</span>`).join('')}${ents.length>MAX?`<span class="more">+${ents.length-MAX} more</span>`:''}</div>
+${ents.length?`<div class="mc-dots" aria-hidden="true">${ents.slice(0,6).map(e=>`<i class="${entTag(e)}"></i>`).join('')}</div>`:''}</div>`}).join('');
+  return `<div class="month"><div class="mhead" aria-hidden="true">${DOW.map(n=>`<div><span class="l">${n.slice(0,3)}</span><span class="s">${n.charAt(0)}</span></div>`).join('')}</div><div class="mgrid">${cells}</div></div>
+<p class="subtle mnote">Tap a day to see or plan its meals. Letters show the meal: B for breakfast, S for snack, L for lunch, D for dinner.</p>`}
+function viewWeek(){const ws=weekStart(pdate());const days=[...Array(7)].map((_,i)=>addDays(ws,i));const today=dkey(new Date());const ids=occIds();const occ=occByDay();
+  const per=days.map(x=>{const k=dkey(x);return {k,x,ents:dayEntries(k,ids),os:occ[k]||[]}});
+  const rows=[...SLOTS];if(per.some(p=>p.ents.some(e=>slotKey(e)==='Other')))rows.push('Other');
+  const cls=k=>k===today?' today':k<today?' past':'';
+  const grid=`<div class="wgrid" role="table" aria-label="Meals for the week of ${short(ws)}"><div class="wg-row" role="row"><div class="wg-corner" role="columnheader"><span class="sr">Meal</span></div>${per.map(p=>`<div class="wg-h${cls(p.k)}" role="columnheader"><button type="button" class="wg-day" data-act="pday" data-v="${p.k}" aria-label="${DOW[p.x.getDay()]} ${short(p.x)}${p.k===today?', today':''}. Open this day"><b>${DOW[p.x.getDay()].slice(0,3)}</b><span>${short(p.x)}</span></button>${p.os.length?`<div class="wg-occ">${occMarks(p.os,'sm')}</div>`:''}</div>`).join('')}</div>
+${rows.map(s=>`<div class="wg-row" role="row"><div class="wg-slot" role="rowheader">${slotShort(s)}</div>${per.map(p=>{const es=p.ents.filter(e=>slotKey(e)===s);return `<div class="wg-c${cls(p.k)}" role="cell"><ul>${es.map(e=>mealChip(e,p.k)).join('')}</ul><button type="button" class="wg-add" data-act="planadd" data-v="${p.k}|${s}" aria-label="Add to ${DOW[p.x.getDay()]} ${s.toLowerCase()}">${I.plus}</button></div>`}).join('')}</div>`).join('')}</div>`;
+  const list=`<div class="wlist">${per.map(p=>`<section class="day${p.k===today?' today':''}" aria-label="${DOW[p.x.getDay()]} ${short(p.x)}"><div class="band"><h2><button type="button" class="linkish" data-act="pday" data-v="${p.k}">${DOW[p.x.getDay()]}</button></h2><span>${short(p.x)}${p.k===today?', today':''}</span></div><div class="day-body">${p.os.length?`<div class="occrow">${occMarks(p.os)}</div>`:''}
+${p.ents.length?`<ul>${p.ents.map(e=>mealChip(e,p.k,slotKey(e))).join('')}</ul>`:'<p class="subtle nothing">Nothing planned</p>'}<button class="btn small addmeal" data-act="planadd" data-v="${p.k}">${I.plus}Add</button></div></section>`).join('')}</div>`;
+  return grid+list+shopBtn(ws,7,'Add this week to the shopping list')}
+function viewDay(){const d=pdate();const k=dkey(d);const today=dkey(new Date());const ids=occIds();const ents=dayEntries(k,ids);const os=occByDay()[k]||[];
+  const rows=[...SLOTS];if(ents.some(e=>slotKey(e)==='Other'))rows.push('Other');
+  return `${os.length?`<div class="occrow big">${occMarks(os)}</div>`:''}<div class="dayview${k===today?' today':k<today?' past':''}">${rows.map(s=>{const es=ents.filter(e=>slotKey(e)===s);
+    return `<section class="dslot" aria-label="${s}"><h2>${s}</h2><div class="dslot-b">${es.length?`<ul>${es.map(e=>mealChip(e,k)).join('')}</ul>`:''}<button class="btn small addmeal" data-act="planadd" data-v="${k}|${s}">${I.plus}${es.length?'Add another':'Add'}</button></div></section>`}).join('')}</div>
+${shopBtn(d,1,'Add this day to the shopping list')}`}
+function planDialog(opts){const fixedRecipe=opts.id?byId(opts.id):null;let meal=SLOTS.includes(opts.meal)?opts.meal:'Dinner',course='Main',day=opts.day||dkey(new Date()),oid=null;
+  const days=[...Array(14)].map((_,k)=>addDays(new Date(),k));const today=dkey(new Date());const dd=fromKey(day);
+  const occs=fixedRecipe?allOccasions().filter(o=>o.day>=today).slice(0,8):[];
+  const segHtml=()=>oid?COURSES.map(m=>`<button type="button" data-course="${m}" aria-pressed="${m===course}">${m}</button>`).join(''):SLOTS.map(m=>`<button type="button" data-meal="${m}" aria-pressed="${m===meal}">${m}</button>`).join('');
+  const w=openDlg(`<h2>${fixedRecipe?'Add to meal plan':'Add to '+DOW[dd.getDay()]+', '+short(dd)}</h2>
+${fixedRecipe?`<p><b>${esc(fixedRecipe.name)}</b></p><p class="lblp">Which day?</p><div class="daypick">${days.map((d,k)=>`<button type="button" data-day="${dkey(d)}" aria-pressed="${dkey(d)===day}">${k===0?'Today':k===1?'Tomorrow':DOW[d.getDay()].slice(0,3)}<small>${short(d)}</small></button>`).join('')}</div>
+<div class="otherday"><label class="lblp" for="pDate">Or pick any date</label><input class="in" type="date" id="pDate"></div>`:''}
+${occs.length?`<p class="lblp">Or add it to a special occasion</p><div class="occpick">${occs.map(o=>`<button type="button" class="k-${occKind(o.kind)[1]}" data-oid="${esc(o.id)}" aria-pressed="false">${STAR}<span><b>${esc(o.name)}</b><small>${esc(dayLabel(o.day))}</small></span></button>`).join('')}</div>`:''}
+<p class="lblp" id="mlab">Which meal?</p><div class="seg" id="mseg" role="group" aria-labelledby="mlab">${segHtml()}</div>
+${fixedRecipe?'':`<label class="lblp" for="pq">Find a recipe</label><input class="in" id="pq" placeholder="Start typing a recipe name" autocomplete="off"><ul class="pick" id="pres"></ul>
+<label class="lblp" for="pTxt">Not in Recipe Box? Type it</label><div class="txtdish"><input class="in" id="pTxt" placeholder="Like Leftovers, or Pizza night out" autocomplete="off" maxlength="80"><button type="button" class="btn small" data-addtxt>${I.plus}Add</button></div>`}
+<div class="acts"><button class="btn" data-close>Cancel</button>${fixedRecipe?`<button class="btn primary" data-ok>Add to plan</button>`:''}</div>`);
+  const put=entry=>{if(oid){const o=findOcc(oid);if(!o){toast('That occasion is no longer on the plan');return}(S.box.plan[o.day]=S.box.plan[o.day]||[]).push({...entry,meal:course,oid});persist();w.remove();toast('Added to '+o.name);render();return}
+    (S.box.plan[day]=S.box.plan[day]||[]).push({...entry,meal});persist();w.remove();const x=fromKey(day);toast('Added to '+DOW[x.getDay()]+(day===today?'':' '+short(x))+', '+meal.toLowerCase());render()};
+  const pickDay=k=>{day=k;oid=null;$$('[data-day]',w).forEach(x=>x.setAttribute('aria-pressed',x.dataset.day===k));$$('[data-oid]',w).forEach(x=>x.setAttribute('aria-pressed','false'));$('#mlab',w).textContent='Which meal?';$('#mseg',w).innerHTML=segHtml()};
+  w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.day){pickDay(b.dataset.day);const pd=$('#pDate',w);if(pd)pd.value=''}
+    if(b.dataset.oid){oid=b.dataset.oid;$$('[data-oid]',w).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('[data-day]',w).forEach(x=>x.setAttribute('aria-pressed','false'));const pd=$('#pDate',w);if(pd)pd.value='';$('#mlab',w).textContent='Which course?';$('#mseg',w).innerHTML=segHtml()}
+    if(b.dataset.meal){meal=b.dataset.meal;$$('[data-meal]',w).forEach(x=>x.setAttribute('aria-pressed',x===b))}
+    if(b.dataset.course){course=b.dataset.course;$$('[data-course]',w).forEach(x=>x.setAttribute('aria-pressed',x===b))}
+    if(b.hasAttribute('data-addtxt'))addTxt();
+    if(b.hasAttribute('data-ok')){if(!oid&&!/^\d{4}-\d{2}-\d{2}$/.test(day)){toast('Pick a day first');return}put({id:fixedRecipe.id})}});
+  const pd=$('#pDate',w);if(pd)pd.addEventListener('change',()=>{if(/^\d{4}-\d{2}-\d{2}$/.test(pd.value))pickDay(pd.value)});
+  const addTxt=()=>{const t=$('#pTxt',w);const v=t.value.trim();if(!v){t.focus();return}put({t:v})};
+  if(!fixedRecipe){$('#pTxt',w).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTxt()}});recipePicker(w,id=>put({id}))}}
+/* printing. The page to print is built in its own box, and everything else is hidden while it prints. */
+function printPlanDialog(){const d=pdate();const view=planView();const ws=weekStart(d);const wk=[...Array(7)].map((_,i)=>dkey(addDays(ws,i)));const today=dkey(new Date());
+  const occs=allOccasions().filter(o=>o.day>=today||wk.includes(o.day));const inWeek=allOccasions().filter(o=>wk.includes(o.day));
+  let pick=view==='occasions'?(occs.length?occs[0].id:'week'):view;
+  const opt=(p,ic,b,s,cls)=>`<button type="button" class="${cls||'k-slate'}" data-p="${esc(p)}" aria-pressed="${pick===p}">${ic}<span><b>${esc(b)}</b><small>${esc(s)}</small></span></button>`;
+  const w=openDlg(`<h2>Print</h2><p class="lblp">What would you like to print?</p>
+<div class="occpick prpick">${opt('month',I2.cal,'The month',MONL[d.getMonth()]+' '+d.getFullYear()+' · Sideways page')}${opt('week',I2.cal,'The week',short(ws)+' to '+short(addDays(ws,6)))}${opt('day',I2.cal,'The day',DOW[d.getDay()]+', '+short(d))}${occs.map(o=>opt(o.id,STAR,o.name,'Menu · '+dayLabel(o.day),'k-'+occKind(o.kind)[1])).join('')}</div>
+${inWeek.length?`<label class="chk" id="prOccW"${pick==='week'?'':' hidden'}><input type="checkbox" id="prOcc" checked><span>Also print the special ${inWeek.length===1?'occasion':'occasions'} that week (${esc(inWeek.map(o=>o.name).join(', '))})</span></label>`:''}
+<p class="subtle" style="margin:0">To print a different month, week, or day, go to it on the Meal plan first.</p>
+<div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" data-ok>${I.print}Print</button></div>`);
+  w.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;pick=b.dataset.p;$$('[data-p]',w).forEach(x=>x.setAttribute('aria-pressed',x===b));const cw=$('#prOccW',w);if(cw)cw.hidden=pick!=='week'});
+  w.querySelector('[data-ok]').onclick=()=>{const ck=$('#prOcc',w);w.remove();
+    if(pick==='month')printNow(printMonthHtml(d),true);else if(pick==='week')printNow(printWeekHtml(ws,!!(ck&&ck.checked)));else if(pick==='day')printNow(printDayHtml(d));else{const o=findOcc(pick);if(o)printNow(printOccHtml(o))}}}
+function printNow(html,landscape){let el=document.getElementById('planprint');if(!el){el=document.createElement('div');el.id='planprint';document.body.appendChild(el)}el.innerHTML=html;
+  let pg=document.getElementById('pp-page');if(!pg){pg=document.createElement('style');pg.id='pp-page';document.head.appendChild(pg)}pg.textContent=landscape?'@media print{@page{size:letter landscape;margin:.4in}}':'';
+  document.body.classList.add('printing-plan');const done=()=>{document.body.classList.remove('printing-plan');pg.textContent='';window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),60)}
+function printMenuList(o){const dishes=occDishes(o.day,o.id);const groups=COURSES.map(c=>[c,dishes.filter(e=>courseOf(e)===c)]).filter(g=>g[1].length);
+  return groups.length?`<div class="pp-menuhead"><span>Dish</span><span>Who’s making it</span></div>${groups.map(([c,its])=>`<section class="pp-course"><h3>${COURSE_PL[c]}</h3><ul class="pp-menu">${its.map(e=>`<li><span class="pp-box"></span><span class="pp-dish">${esc(dishName(e))}</span><span class="pp-who">${e.by?esc(e.by):''}</span></li>`).join('')}</ul></section>`).join('')}`:'<p class="pp-none">No dishes planned yet.</p>'}
+function printOccHtml(o){const kd=occKind(o.kind);const when=occWhen(o);
+  return `<div class="pp"><p class="pp-kind">★ ${esc(kd[0])}${when?' · '+esc(when):''}</p><h1>${esc(o.name)}</h1><p class="pp-sub">${esc(longDay(o.day))}${o.guests?' · For '+people(o.guests):''}</p>
+${o.notes?`<div class="pp-notes">${esc(o.notes)}</div>`:''}<h2 class="pp-h">Menu</h2>${printMenuList(o)}<p class="pp-foot">Printed from Recipe Box</p></div>`}
+const ppOcc=os=>os.length?`<div class="pp-oc">${os.map(o=>`<span>★ ${esc(o.name)}</span>`).join('')}</div>`:'';
+function printWeekHtml(ws,withOcc){const days=[...Array(7)].map((_,k)=>addDays(ws,k));const wk=days.map(dkey);const ids=occIds();const occ=occByDay();
+  const occs=withOcc?allOccasions().filter(o=>wk.includes(o.day)):[];
+  return `<div class="pp"><h1>Meal plan</h1><p class="pp-sub">${short(days[0])} to ${short(days[6])}, ${days[6].getFullYear()}</p>
+<div class="pp-week">${days.map(d=>{const k=dkey(d);const ents=dayEntries(k,ids);
+  return `<section class="pp-day"><div class="pp-dn">${DOW[d.getDay()]}<small>${short(d)}</small></div><div>${ppOcc(occ[k]||[])}<ul class="pp-ml">${ents.map(e=>`<li><b>${esc(e.meal||'Other')}</b><span>${esc(entName(e))}</span></li>`).join('')}</ul></div></section>`}).join('')}</div>
+${occs.length?`<h2 class="pp-h pp-occh">Special ${occs.length===1?'occasion':'occasions'} this week</h2>`:''}${occs.map(o=>{const kd=occKind(o.kind);const when=occWhen(o);return `<div class="pp-occ"><p class="pp-kind">★ ${esc(kd[0])}${when?' · '+esc(when):''}</p><h2>${esc(o.name)}</h2><p class="pp-sub">${esc(longDay(o.day))}${o.guests?' · For '+people(o.guests):''}</p>${o.notes?`<div class="pp-notes">${esc(o.notes)}</div>`:''}${printMenuList(o)}</div>`}).join('')}
+<p class="pp-foot">Printed from Recipe Box</p></div>`}
+function printDayHtml(d){const k=dkey(d);const ids=occIds();const ents=dayEntries(k,ids);const os=occByDay()[k]||[];const rows=[...SLOTS];if(ents.some(e=>slotKey(e)==='Other'))rows.push('Other');
+  return `<div class="pp"><h1>${DOW[d.getDay()]}</h1><p class="pp-sub">${esc(longDay(k))}</p>${ppOcc(os)}
+<div class="pp-week pp-dayv">${rows.map(s=>{const es=ents.filter(e=>slotKey(e)===s);return `<section class="pp-day"><div class="pp-dn">${s}</div><ul class="pp-ml">${es.length?es.map(e=>`<li><span>${esc(entName(e))}</span></li>`).join(''):'<li class="pp-blank"></li>'}</ul></section>`}).join('')}</div>
+<p class="pp-foot">Printed from Recipe Box</p></div>`}
+function printMonthHtml(d){const first=new Date(d.getFullYear(),d.getMonth(),1);const start=weekStart(first);const last=new Date(d.getFullYear(),d.getMonth()+1,0);const weeks=Math.ceil((last.getDate()+first.getDay())/7);const ids=occIds();const occ=occByDay();
+  return `<div class="pp pp-mo"><h1>${MONL[d.getMonth()]} ${d.getFullYear()}</h1>
+<div class="pp-mgrid" style="--w:${weeks}">${DOW.map(n=>`<div class="pp-mh">${n}</div>`).join('')}${[...Array(weeks*7)].map((_,i)=>{const x=addDays(start,i);const k=dkey(x);const out=x.getMonth()!==d.getMonth();
+  return `<div class="pp-mc${out?' out':''}"><span class="pp-mn">${x.getDate()}</span>${out?'':ppOcc(occ[k]||[])+dayEntries(k,ids).map(e=>`<div class="pp-me"><b>${slotShort(e.meal).charAt(0)}</b> ${esc(entName(e))}</div>`).join('')}</div>`}).join('')}</div>
+<p class="pp-foot">B = breakfast, S = snack, L = lunch, D = dinner. Printed from Recipe Box.</p></div>`}
+
 /* the recipe list used in the meal plan dialogs. mark(id) can return a short label to show next to recipes already added */
 function recipePicker(w,onPick,mark){const pq=$('#pq',w),res=$('#pres',w);const draw=()=>{const q=pq.value.trim().toLowerCase();let list=sortRecipes(S.box.recipes);if(q)list=list.filter(r=>r.name.toLowerCase().includes(q)).sort((a,b)=>(b.name.toLowerCase().startsWith(q))-(a.name.toLowerCase().startsWith(q)));
     else{const favs=list.filter(r=>r.fav);list=favs.length?favs:list}
     res.innerHTML=list.slice(0,8).map(r=>{const m=mark?mark(r.id):'';return `<li><button type="button" data-pick="${esc(r.id)}"><span class="sw2 ${tagClass(mainTag(r))}"></span>${esc(r.name)}${m?`<small class="picked">${I.check}${esc(m)}</small>`:''}</button></li>`}).join('')||'<li class="subtle">No recipes match that name.</li>'};
   pq.addEventListener('input',draw);res.addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b)onPick(b.dataset.pick)});draw();setTimeout(()=>pq.focus(),30);return draw}
-function planDialog(opts){const fixedRecipe=opts.id?byId(opts.id):null;let meal='Dinner',course='Main',day=opts.day||dkey(new Date()),oid=null;
-  const days=[...Array(14)].map((_,k)=>addDays(new Date(),k));const today=dkey(new Date());
-  const occs=fixedRecipe?allOccasions().filter(o=>o.day>=today).slice(0,8):[];
-  const segHtml=()=>oid?COURSES.map(m=>`<button type="button" data-course="${m}" aria-pressed="${m===course}">${m}</button>`).join(''):MEALS.map(m=>`<button type="button" data-meal="${m}" aria-pressed="${m===meal}">${m}</button>`).join('');
-  const w=openDlg(`<h2>${fixedRecipe?'Add to meal plan':'Add a recipe to '+DOW[fromKey(day).getDay()]}</h2>
-${fixedRecipe?`<p><b>${esc(fixedRecipe.name)}</b></p><p class="lblp">Which day?</p><div class="daypick">${days.map((d,k)=>`<button type="button" data-day="${dkey(d)}" aria-pressed="${dkey(d)===day}">${k===0?'Today':k===1?'Tomorrow':DOW[d.getDay()].slice(0,3)}<small>${short(d)}</small></button>`).join('')}</div>`:''}
-${occs.length?`<p class="lblp">Or add it to a special occasion</p><div class="occpick">${occs.map(o=>`<button type="button" class="k-${occKind(o.kind)[1]}" data-oid="${esc(o.id)}" aria-pressed="false">${STAR}<span><b>${esc(o.name)}</b><small>${esc(dayLabel(o.day))}</small></span></button>`).join('')}</div>`:''}
-<p class="lblp" id="mlab">Which meal?</p><div class="seg" id="mseg" role="group" aria-labelledby="mlab">${segHtml()}</div>
-${fixedRecipe?'':`<label class="lblp" for="pq">Find a recipe</label><input class="in" id="pq" placeholder="Start typing a recipe name" autocomplete="off"><ul class="pick" id="pres"></ul>`}
-<div class="acts"><button class="btn" data-close>Cancel</button>${fixedRecipe?`<button class="btn primary" data-ok>Add to plan</button>`:''}</div>`);
-  const add=id=>{if(oid){const o=findOcc(oid);if(!o){toast('That occasion is no longer on the plan');return}(S.box.plan[o.day]=S.box.plan[o.day]||[]).push({id,meal:course,oid});persist();w.remove();toast('Added to '+o.name);render();return}
-    (S.box.plan[day]=S.box.plan[day]||[]).push({id,meal});persist();w.remove();toast('Added to '+DOW[fromKey(day).getDay()]+' '+meal.toLowerCase());render()};
-  w.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.day){day=b.dataset.day;oid=null;$$('[data-day]',w).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('[data-oid]',w).forEach(x=>x.setAttribute('aria-pressed','false'));$('#mlab',w).textContent='Which meal?';$('#mseg',w).innerHTML=segHtml()}
-    if(b.dataset.oid){oid=b.dataset.oid;$$('[data-oid]',w).forEach(x=>x.setAttribute('aria-pressed',x===b));$$('[data-day]',w).forEach(x=>x.setAttribute('aria-pressed','false'));$('#mlab',w).textContent='Which course?';$('#mseg',w).innerHTML=segHtml()}
-    if(b.dataset.meal){meal=b.dataset.meal;$$('[data-meal]',w).forEach(x=>x.setAttribute('aria-pressed',x===b))}
-    if(b.dataset.course){course=b.dataset.course;$$('[data-course]',w).forEach(x=>x.setAttribute('aria-pressed',x===b))}
-    if(b.hasAttribute('data-ok'))add(fixedRecipe.id)});
-  if(!fixedRecipe)recipePicker(w,add)}
 /* add dishes to an occasion. The dialog stays open so you can build the whole menu at once. */
 function occDishDialog(oid){const o=findOcc(oid);if(!o)return;let course='Main';const names=whoNames();
   const w=openDlg(`<h2>Add dishes</h2><p><b>${esc(o.name)}</b>, ${esc(dayLabel(o.day))}</p>
@@ -1616,32 +1777,6 @@ function occDialog(opts){const ex=opts.oid?findOcc(opts.oid):null;const startDay
     setTimeout(()=>{const el=document.getElementById('occ-'+occ.id);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'nearest'})},80)};
   w.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();save()}});
   setTimeout(()=>nameIn.focus(),30)}
-/* printing. The page to print is built in its own box, and everything else is hidden while it prints. */
-function printPlanDialog(){const ws=S.week||weekStart(new Date());const wk=[...Array(7)].map((_,i)=>dkey(addDays(ws,i)));const today=dkey(new Date());
-  const occs=allOccasions().filter(o=>o.day>=today||wk.includes(o.day));const inWeek=allOccasions().filter(o=>wk.includes(o.day));
-  let pick=route().id==='occasions'&&occs.length?occs[0].id:'week';
-  const w=openDlg(`<h2>Print</h2><p class="lblp">What would you like to print?</p>
-<div class="occpick prpick"><button type="button" class="k-slate" data-p="week" aria-pressed="${pick==='week'}">${I2.cal}<span><b>The week</b><small>${short(fromKey(wk[0]))} to ${short(fromKey(wk[6]))}</small></span></button>${occs.map(o=>`<button type="button" class="k-${occKind(o.kind)[1]}" data-p="${esc(o.id)}" aria-pressed="${pick===o.id}">${STAR}<span><b>${esc(o.name)}</b><small>Menu · ${esc(dayLabel(o.day))}</small></span></button>`).join('')}</div>
-${inWeek.length?`<label class="chk" id="prOccW"${pick==='week'?'':' hidden'}><input type="checkbox" id="prOcc" checked><span>Also print the special ${inWeek.length===1?'occasion':'occasions'} that week (${esc(inWeek.map(o=>o.name).join(', '))})</span></label>`:''}
-<p class="subtle" style="margin:0">To print a different week, use the arrows on the Weekly plan first.</p>
-<div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" data-ok>${I.print}Print</button></div>`);
-  w.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;pick=b.dataset.p;$$('[data-p]',w).forEach(x=>x.setAttribute('aria-pressed',x===b));const cw=$('#prOccW',w);if(cw)cw.hidden=pick!=='week'});
-  w.querySelector('[data-ok]').onclick=()=>{const ck=$('#prOcc',w);w.remove();if(pick==='week')printNow(printWeekHtml(ws,!!(ck&&ck.checked)));else{const o=findOcc(pick);if(o)printNow(printOccHtml(o))}}}
-function printNow(html){let el=document.getElementById('planprint');if(!el){el=document.createElement('div');el.id='planprint';document.body.appendChild(el)}el.innerHTML=html;
-  document.body.classList.add('printing-plan');const done=()=>{document.body.classList.remove('printing-plan');window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>window.print(),60)}
-function printMenuList(o){const dishes=occDishes(o.day,o.id);const groups=COURSES.map(c=>[c,dishes.filter(e=>courseOf(e)===c)]).filter(g=>g[1].length);
-  return groups.length?`<div class="pp-menuhead"><span>Dish</span><span>Who’s making it</span></div>${groups.map(([c,its])=>`<section class="pp-course"><h3>${COURSE_PL[c]}</h3><ul class="pp-menu">${its.map(e=>`<li><span class="pp-box"></span><span class="pp-dish">${esc(dishName(e))}</span><span class="pp-who">${e.by?esc(e.by):''}</span></li>`).join('')}</ul></section>`).join('')}`:'<p class="pp-none">No dishes planned yet.</p>'}
-function printOccHtml(o){const kd=occKind(o.kind);const when=occWhen(o);
-  return `<div class="pp"><p class="pp-kind">★ ${esc(kd[0])}${when?' · '+esc(when):''}</p><h1>${esc(o.name)}</h1><p class="pp-sub">${esc(longDay(o.day))}${o.guests?' · For '+people(o.guests):''}</p>
-${o.notes?`<div class="pp-notes">${esc(o.notes)}</div>`:''}<h2 class="pp-h">Menu</h2>${printMenuList(o)}<p class="pp-foot">Printed from Recipe Box</p></div>`}
-function printWeekHtml(ws,withOcc){const days=[...Array(7)].map((_,k)=>addDays(ws,k));const wk=days.map(dkey);const ids=occIds();const inOcc=e=>!!(e.oid&&ids.has(e.oid));
-  const occs=withOcc?allOccasions().filter(o=>wk.includes(o.day)):[];
-  return `<div class="pp"><h1>Meal plan</h1><p class="pp-sub">${short(days[0])} to ${short(days[6])}, ${days[6].getFullYear()}</p>
-<div class="pp-week">${days.map(d=>{const k=dkey(d);const ents=(S.box.plan[k]||[]).filter(e=>byId(e.id)&&!inOcc(e)).sort((a,b)=>MEALS.indexOf(a.meal)-MEALS.indexOf(b.meal));
-  return `<section class="pp-day"><div class="pp-dn">${DOW[d.getDay()]}<small>${short(d)}</small></div><ul class="pp-ml">${ents.map(e=>`<li><b>${esc(e.meal)}</b><span>${esc(byId(e.id).name)}</span></li>`).join('')}</ul></section>`}).join('')}</div>
-${occs.length?`<h2 class="pp-h pp-occh">Special ${occs.length===1?'occasion':'occasions'} this week</h2>`:''}${occs.map(o=>{const kd=occKind(o.kind);const when=occWhen(o);return `<div class="pp-occ"><p class="pp-kind">★ ${esc(kd[0])}${when?' · '+esc(when):''}</p><h2>${esc(o.name)}</h2><p class="pp-sub">${esc(longDay(o.day))}${o.guests?' · For '+people(o.guests):''}</p>${o.notes?`<div class="pp-notes">${esc(o.notes)}</div>`:''}${printMenuList(o)}</div>`}).join('')}
-<p class="pp-foot">Printed from Recipe Box</p></div>`}
-
 /* ---------- import ---------- */
 const UNITMAP=[[/^(cups?|c\.?)$/i,'cup'],[/^(tablespoons?|tbsps?\.?|tbls?\.?|tblsp\.?|T)$/,'Tbsp'],[/^(teaspoons?|tsps?\.?|t)$/,'tsp'],[/^(ounces?|oz\.?)$/i,'oz'],[/^(fl\.? ?oz\.?|fluid ounces?)$/i,'fl oz'],[/^(pounds?|lbs?\.?)$/i,'lb'],
  [/^(grams?|g)$/i,'g'],[/^(kilograms?|kgs?)$/i,'kg'],[/^(milliliters?|millilitres?|ml)$/i,'ml'],[/^(liters?|litres?|l)$/i,'liter'],[/^(pinch(es)?)$/i,'pinch'],[/^(dash(es)?)$/i,'dash'],[/^(splash(es)?)$/i,'splash'],
@@ -2123,7 +2258,10 @@ document.addEventListener('click',e=>{if(!e.target.closest('.cartwrap'))closeCar
   else if(a==='doneshop'){const before=JSON.stringify(S.box.shop);const n=shopStats().done;clearChecked();persist();closeCart();render();toast(`Cleared ${n} checked ${n===1?'item':'items'}`,{label:'Undo',fn:()=>{S.box.shop=JSON.parse(before);persist();render()}})}
   else if(a==='addshop'&&r){addToShop(r.id,S.servings[r.id]??r.serv);toast('Added to your shopping list');render()}
   else if(a==='addplan'&&r){planDialog({id:r.id})}
-  else if(a==='planadd'){planDialog({day:v})}
+  else if(a==='planadd'){const [k,m]=v.split('|');planDialog({day:k,meal:m})}
+  else if(a==='pday'){S.pd=fromKey(v);go('/plan/day')}
+  else if(a==='pnav'){const vw=planView(),d=pdate(),n=+v;S.pd=n===0?todayD():vw==='month'?new Date(d.getFullYear(),d.getMonth()+n,1):addDays(d,vw==='week'?7*n:n);render()}
+  else if(a==='occopen'){go('/plan/occasions');setTimeout(()=>{const el=document.getElementById('occ-'+v);if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}},80)}
   else if(a==='plandel'){const [k,ix]=v.split('|');S.box.plan[k].splice(+ix,1);if(!S.box.plan[k].length)delete S.box.plan[k];persist();render()}
   else if(a==='occnew'){occDialog({day:v||null})}
   else if(a==='occedit'){occDialog({oid:v})}
@@ -2133,10 +2271,9 @@ document.addEventListener('click',e=>{if(!e.target.closest('.cartwrap'))closeCar
   else if(a==='occprint'){const o=findOcc(v);if(o)printNow(printOccHtml(o))}
   else if(a==='planprint'){printPlanDialog()}
   else if(a==='occpast'){S.pastOpen=!S.pastOpen;render()}
-  else if(a==='wk'){S.week=+v===0?weekStart(new Date()):addDays(S.week||weekStart(new Date()),+v);render()}
-  else if(a==='planshop'){const ws=S.week||weekStart(new Date());const want={};const oids=occIds();for(let k=0;k<7;k++)(S.box.plan[dkey(addDays(ws,k))]||[]).forEach(e=>{const r2=byId(e.id);if(r2&&!(e.oid&&oids.has(e.oid)))want[e.id]=(want[e.id]||0)+(r2.serv||1)});
+  else if(a==='planshop'){const [sk,nd]=v.split('|');const st=fromKey(sk);const want={};const oids=occIds();const tk=dkey(new Date());for(let k=0;k<+nd;k++){const dk=dkey(addDays(st,k));if(dk>=tk)dayEntries(dk,oids).forEach(e=>{const r2=byId(e.id);if(r2)want[e.id]=(want[e.id]||0)+(r2.serv||1)})}
     let added=0,had=0;Object.entries(want).forEach(([id,sv])=>{const ex=S.box.shop.recipes.find(x=>x.id===id);const r2=byId(id);if(ex){if((ex.serv||0)>=sv&&r2.serv)had++;else{ex.serv=r2.serv?sv:null;added++}}else{S.box.shop.recipes.push({id,serv:r2.serv?sv:null});added++}});persist();
-    toast(added?`${added} ${added===1?'recipe':'recipes'} added to your shopping list${had?`, ${had} already there`:''}`:'Everything this week is already on your shopping list');render()}
+    toast(added?`${added} ${added===1?'recipe':'recipes'} added to your shopping list${had?`, ${had} already there`:''}`:'Everything here is already on your shopping list');render()}
   else if(a==='shopcheck'){const k=v;if(b.checked)S.box.shop.checked[k]=true;else delete S.box.shop.checked[k];persist();const cw=$('.cartwrap:not(.syncwrap-outer)');if(cw)cw.innerHTML=cartButton(route().name==='shop');const sl=$('#shopLeft');if(sl){const its=shopItems();const vis=its.filter(i=>!S.box.shop.removed[i.key]);sl.textContent=`${vis.filter(i=>!S.box.shop.checked[i.key]).length} of ${vis.length} items left to get.`}return}
   else if(a==='shopremove'){S.box.shop.removed[v]=true;delete S.box.shop.checked[v];persist();const it=shopItems().find(i=>i.key===v);toast((it?it.i:'Item')+' removed from the list');render()}
   else if(a==='shopputback'){delete S.box.shop.removed[v];persist();render()}
