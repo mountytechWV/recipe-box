@@ -705,6 +705,30 @@ textarea.in{min-height:84px;resize:vertical;line-height:1.5}
 .dlg .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:6px}
 .dlg hr{border:0;border-top:1px solid var(--rule-2);margin:4px 0;width:100%}
 .dlg .lblp{font-family:var(--type);font-weight:700;color:var(--muted);font-size:14px}
+/* ---------- settings tabs ---------- */
+.dlg.settings{max-width:790px;min-height:min(640px,90vh)}
+.dlg.settings>.acts{margin-top:auto}
+.stabs{position:sticky;top:-22px;z-index:2;display:flex;flex-wrap:wrap;gap:6px 4px;margin:4px -26px 0;padding:10px 26px 0;background:var(--paper);border-bottom:2px solid var(--rule-2)}
+.stab{display:inline-flex;align-items:center;gap:7px;min-height:46px;padding:8px 14px;margin-bottom:-2px;border:2px solid transparent;border-bottom:0;border-radius:10px 10px 0 0;background:var(--tb);color:var(--tf);font-family:var(--type);font-weight:700;font-size:15px;line-height:1.1;cursor:pointer;box-shadow:inset 0 -7px 8px -6px rgba(0,0,0,.16);transition:transform .15s ease}
+.stab svg{flex:none}
+.stab:hover{transform:translateY(-2px)}
+.stab[aria-selected="true"]{background:var(--paper);color:var(--red);border-color:var(--rule-2);box-shadow:none;transform:none;position:relative}
+.stab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--paper)}
+.stab:focus-visible{outline:3px solid var(--tf);outline-offset:2px}
+.spanel{display:flex;flex-direction:column;gap:14px;padding-top:4px}
+.spanel[hidden]{display:none}
+.spanel:focus-visible{outline:2px dashed var(--rule-2);outline-offset:4px}
+.spanel .howto{margin:0}
+.sopt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.sopt .btn{flex:none;min-width:330px}
+.sopt .subtle{flex:1 1 200px;margin:0}
+@media (max-width:640px){
+  .stabs{position:static;margin:2px -18px 0;padding:8px 18px 12px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .stab{flex-direction:column;justify-content:center;gap:3px;min-height:58px;padding:6px 4px;border-radius:6px;margin:0;border:2px solid transparent;font-size:13px;text-align:center}
+  .stab[aria-selected="true"]{border-color:var(--red)}
+  .stab[aria-selected="true"]::after{display:none}
+  .sopt .btn{min-width:0;width:100%}
+}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:12px 18px;border-radius:3px;font-family:var(--type);font-weight:700;z-index:70;max-width:90vw}
 
 /* print */
@@ -1246,22 +1270,119 @@ function toast(t,act){$$('.toast').forEach(x=>x.remove());const el=document.crea
 function openDlg(html){const w=document.createElement('div');w.className='scrim';w.innerHTML=`<div class="dlg" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-close]'))w.remove()});const f=w.querySelector('button,input,a');if(f)f.focus();return w}
 function confirmDlg(title,body,ok,fn){const w=openDlg(`<h2>${title}</h2><p>${body}</p><div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" data-ok>${esc(ok)}</button></div>`);w.querySelector('[data-ok]').onclick=()=>{w.remove();fn()}}
 let downloads=null;
-function settingsDlg(){const n=S.box.recipes.length;const w=openDlg(`<h2>Backup and settings</h2><p style="margin:0">New to Recipe Box or stuck on something? <a href="./help.html" target="_blank" rel="noopener"><b>Open the help guide</b></a>, or <button class="inlinelink" data-s="tour">take the quick tour</button>.</p>
-<p>Your ${n} recipes are saved in this browser on this device. A backup file lets you move them to another device or keep a safe copy.</p>
-${canSave()?`<button class="btn primary" data-s="backup">Download a backup file</button>`:`<p class="subtle">Downloading a backup isn't available in this view.</p>`}
-<label class="btn" for="mergeFile">Add recipes from a backup file</label><input type="file" id="mergeFile" accept=".json,.txt,application/json,text/plain" class="sr">
-<label class="btn" for="restoreFile">Restore from a backup file</label>
-<label class="btn" for="shareFile">Add a shared recipe</label>
-<button class="btn" data-s="trash">${I.trash}Recently deleted${S.trash.length?` (${S.trash.length})`:''}</button><input type="file" id="restoreFile" accept=".json,.txt,application/json,text/plain" class="sr">
-${syncSettingsHTML()}
-${STANDALONE&&!isInstalled()?`<hr><p class="lblp">Install on this device</p>${installEvt?`<button class="btn" data-s="install">Install Recipe Box</button>`:installSteps()}<p class="subtle">Installing gives Recipe Box its own icon and keeps your recipes from being cleared with your browser history.</p>`:''}
-${STANDALONE?`<hr><p class="lblp">Family and Friends</p><p style="margin:0">Invite someone to use Recipe Box. Choose what to send:</p><div id="invBox" style="display:flex;flex-direction:column;gap:12px">${inviteHTML()}</div>`:''}
-${STANDALONE?`<hr><p class="lblp">Save recipes from websites</p><p><b>On a computer:</b> drag this button to your browser’s bookmarks bar. On any recipe website, click it to send the recipe here.</p><a class="btn bmk" href="${esc(bookmarkletCode())}" onclick="return false" draggable="true">${I2.paste}Save to Recipe Box</a><p><b>On a tablet or phone:</b> add a <b>Copy Web Recipe</b> bookmark to your browser. On any recipe website, tap it to copy the recipe, then paste it into Recipe Box.</p><button class="btn small" data-s="copybm" style="align-self:flex-start">Set up Copy Web Recipe</button><div id="bmSteps" hidden></div>`:''}
-<hr><p class="lblp">Appearance</p><div class="seg" role="group" aria-label="Appearance" style="align-self:flex-start">${['light','dark','auto'].map(t=>`<button data-s="theme" data-t="${t}" aria-pressed="${getTheme()===t}">${t==='light'?'Light':t==='dark'?'Dark':'Match device'}</button>`).join('')}</div>
+let setTab='backup';
+const STI={
+ backup:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>',
+ add:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 9v6M9 12h6"/></svg>',
+ sync:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 17.9 9.5 4.25 4.25 0 0 1 17.5 19z"/></svg>',
+ family:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg>',
+ display:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19 8 5l5 14M4.8 14h6.4"/><path d="M15 12.5a3 3 0 1 1 0 4.5M18 10v9"/></svg>'};
+/* The prompt people paste into ChatGPT, Claude, Gemini, or another AI assistant to turn any recipe into a shared-recipe file. */
+const AI_UNITS='cup, tsp, Tbsp, fl oz, oz, lb, pint, quart, gallon, liter, ml, g, kg, pinch, dash, splash, clove, head, bunch, can, stick, bottle, slice, package';
+function aiPrompt(){const tg=[...(S.box.tags||[])].filter(x=>typeof x==='string'&&x.trim()).sort((a,b)=>a.localeCompare(b));
+  return `Please turn the recipe at the end of this message into a recipe file for my Recipe Box app.
+
+WHAT TO GIVE ME
+- A file I can download, named after the recipe and ending in .recipe.json (for example: Grandma's Biscuits.recipe.json). Leave these characters out of the name: \\ / : * ? " < > | # %
+- If you can't make a file to download, show the file's contents in one code block instead so I can copy it.
+- If I give you more than one recipe, make a separate file for each one.
+
+THE FILE
+It's one JSON object in this shape:
+{"app":"recipe-box","kind":"recipe","version":1,"exported":"<today's date and time, ISO 8601>","recipe":{ ...the recipe... }}
+
+RECIPE FIELDS
+Leave out any field the recipe doesn't give. Don't make anything up.
+- name (text, required): the recipe title.
+- desc (text): a short description, only if the recipe has one.
+- tags (list of text): categories. ${tg.length?`Pick from my categories when they fit: ${tg.join(', ')}. Only add a new one if none of these fit, and tell me you did.`:'Pick one or two simple ones, like Dessert, Soup, or Breakfast.'}
+- min (whole number): total time in minutes, prep plus cooking.
+- serv (number): how many people it serves.
+- yld (text): what it makes, like "2 dozen cookies" or "one 9x13 pan".
+- diff (whole number 1 to 5): how hard it is. 1 Very easy, 2 Easy, 3 Medium, 4 Challenging, 5 Advanced. Make a reasonable call.
+- src (text): where the recipe came from: a person, a cookbook, or a website name.
+- link (text): the web address, only if it starts with http:// or https://.
+- ut (text): equipment needed, like "9x13 baking dish, stand mixer".
+- notes (text): tips, substitutions, storage.
+- story (text): any family story or background about the recipe.
+- ing (list): one item per ingredient line, in order.
+  - A section heading: {"h":"For the sauce"}
+  - An ingredient: {"i":"all-purpose flour","q":"2 1/4","a":2.25,"u":"cup","n":"sifted"}
+    - i = the ingredient name only, plain and singular ("onion", "brown sugar"). Required.
+    - q = the amount exactly as written ("2 1/4", "1/2", "3 to 4").
+    - a = the amount as a number (2.25). For a range, a is the low end and b is the high end ("3 to 4" means a 3 and b 4).
+    - u = the unit, always singular. Use one of these spellings when it matches: ${AI_UNITS}. Leave u out for plain counts: "3 eggs" is {"i":"egg","q":"3","a":3}.
+    - n = prep notes like "chopped", "softened", "divided", or "15 oz". Size words go here too ("1 large onion" has n "large"). Use n for "to taste" or "as needed" when there's no amount.
+- steps (list): one item per step, in order.
+  - A step: {"t":"Preheat the oven to 350°F."}
+  - A section heading: {"h":"Make the filling"}
+  - Don't number the steps. The app does that.
+- Don't include photo, id, fav, made, created, or updated. The app fills those in.
+
+RULES
+- Keep the recipe's own wording for ingredients and steps. Fix obvious typos, but don't rewrite or "improve" it.
+- If something is unclear, like a missing amount or a temperature that doesn't make sense, keep it as written and tell me about it instead of guessing.
+- When you're done, tell me the categories and difficulty you picked, and anything you weren't sure about.
+
+EXAMPLE
+{"app":"recipe-box","kind":"recipe","version":1,"exported":"2026-01-15T12:00:00Z","recipe":{"name":"Simple Pancakes","tags":["Breakfast"],"min":20,"serv":4,"diff":1,"ing":[{"i":"all-purpose flour","q":"1 1/2","a":1.5,"u":"cup"},{"i":"egg","q":"1","a":1},{"i":"milk","q":"1 1/4","a":1.25,"u":"cup"},{"i":"butter","q":"3","a":3,"u":"Tbsp","n":"melted"}],"steps":[{"t":"Whisk the flour, egg, milk, and butter until smooth."},{"t":"Cook 1/4 cup at a time on a hot griddle until golden on both sides."}]}}
+
+HERE'S THE RECIPE:
+`}
+/* Finds a recipe in a shared-recipe file, or in just the recipe part of one. */
+function recipeFromObj(j){if(!j||typeof j!=='object'||Array.isArray(j))return null;if(j.kind==='recipe'&&j.recipe&&typeof j.recipe==='object')return j.recipe;
+  if(j.recipe&&typeof j.recipe==='object'&&typeof j.recipe.name==='string')return j.recipe;
+  if(typeof j.name==='string'&&(Array.isArray(j.ing)||Array.isArray(j.steps)))return j;return null}
+/* Reads what an AI assistant showed as text: with or without a code block around it, and with or without other words before and after. */
+function recipeFromText(t){t=String(t||'').replace(/```[a-z]*/gi,'');const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<=a)return null;const body=t.slice(a,b+1);
+  for(const s of [body,body.replace(/[“”]/g,'"')]){try{const r=recipeFromObj(JSON.parse(s));if(r)return r}catch(e){}}return null}
+function settingsDlg(tab){if(tab)setTab=tab;const n=S.box.recipes.length;
+  const tabs=[['backup','Backups','tg5'],['add','Add recipes','tg0'],STANDALONE&&['sync','Sync','tg2'],STANDALONE&&['family','Family & Friends','tg6'],['display','Display','tg7']].filter(Boolean);
+  if(!tabs.some(t=>t[0]===setTab))setTab='backup';
+  const PN={
+backup:`<p>Your ${n} ${n===1?'recipe is':'recipes are'} saved in this browser on this device. A backup file lets you move them to another device or keep a safe copy.</p>
+<div class="sopt">${canSave()?`<button class="btn primary" data-s="backup">Download a backup file</button>`:`<p class="subtle">Downloading a backup isn't available in this view.</p>`}</div>
+<div class="sopt"><label class="btn" for="mergeFile">Add recipes from a backup file</label><span class="subtle">Adds the recipes in the file to yours. Good for a file from family or friends.</span></div><input type="file" id="mergeFile" accept=".json,.txt,application/json,text/plain" class="sr">
+<div class="sopt"><label class="btn" for="restoreFile">Restore from a backup file</label><span class="subtle">Replaces everything on this device with what's in the file.</span></div><input type="file" id="restoreFile" accept=".json,.txt,application/json,text/plain" class="sr">
+<div class="sopt"><button class="btn" data-s="trash">${I.trash}Recently deleted${S.trash.length?` (${S.trash.length})`:''}</button><span class="subtle">Put back a recipe you deleted in the last ${TRASH_DAYS} days.</span></div>
+${STANDALONE&&!isInstalled()?`<hr><p class="lblp">Install on this device</p>${installEvt?`<button class="btn" data-s="install" style="align-self:flex-start">Install Recipe Box</button>`:installSteps()}<p class="subtle">Installing gives Recipe Box its own icon and keeps your recipes from being cleared with your browser history.</p>`:''}
+<hr><p class="lblp">Start over</p><div class="acts" style="justify-content:flex-start;margin:0">${SEED.recipes.length?`<button class="btn" data-s="seed">Reload the starting recipes</button>`:''}<button class="btn danger" data-s="empty">Empty the recipe box</button></div>`,
+add:`<p class="lblp">A recipe someone sent you</p>
+<div class="sopt"><label class="btn" for="shareFile">${I2.share}Add a shared recipe</label><span class="subtle">Choose a recipe file sent by family or friends, or one an AI assistant made for you.</span></div>
+<hr><p class="lblp">Let an AI assistant type it up</p>
+<p>Have a recipe in a photo, on a handwritten card, in a PDF, or on a cluttered web page? An AI assistant like ChatGPT, Claude, or Gemini can turn it into a recipe file for you.</p>
+<ol class="howto"><li>Tap <b>Copy the AI prompt</b>.</li><li>Open your AI assistant, start a new chat, and paste.</li><li>Right after the prompt, add your recipe: paste the text, attach a photo, or give a link. Then send it.</li><li>Download the file it makes (the name ends in <b>.recipe.json</b>). Then come back here and tap <b>Add a shared recipe</b>.</li></ol>
+<div class="acts" style="justify-content:flex-start;margin:0"><button class="btn primary" data-s="copyai">${I2.copy}Copy the AI prompt</button><button class="btn" data-s="showai" aria-expanded="false" aria-controls="aiBox">Show the prompt</button></div>
+<div id="aiBox" hidden><p id="aiMsg" style="margin:0 0 8px"></p><textarea class="in" id="aiText" readonly rows="8" style="font-size:13px" aria-label="AI prompt">${esc(aiPrompt())}</textarea></div>
+<p><b>Got text instead of a file?</b> Some AI assistants show the recipe as code instead of making a file. Copy all of it and paste it here.</p>
+<textarea class="in" id="aiPaste" rows="4" placeholder="Paste what the AI gave you" aria-label="Recipe from an AI assistant"></textarea>
+<p class="subtle" id="aiPasteMsg" role="status" style="margin:0"></p>
+<button class="btn" data-s="aipaste" style="align-self:flex-start">${I2.paste}Add this recipe</button>
+<p class="subtle">AI assistants can get things wrong. Recipe Box shows you a preview first, and you can fix anything afterward with <b>Edit</b>.</p>
+${STANDALONE?`<hr><p class="lblp">Save recipes from websites</p><p><b>On a computer:</b> drag this button to your browser’s bookmarks bar. On any recipe website, click it to send the recipe here.</p><a class="btn bmk" href="${esc(bookmarkletCode())}" onclick="return false" draggable="true" style="align-self:flex-start">${I2.paste}Save to Recipe Box</a><p><b>On a tablet or phone:</b> add a <b>Copy Web Recipe</b> bookmark to your browser. On any recipe website, tap it to copy the recipe, then paste it into Recipe Box.</p><button class="btn small" data-s="copybm" style="align-self:flex-start">Set up Copy Web Recipe</button><div id="bmSteps" hidden></div>`:''}`,
+sync:syncSettingsHTML()+(STANDALONE?`<p class="subtle">Want to know more? <a href="./help.html#sync" target="_blank" rel="noopener"><b>How sync works</b></a></p>`:''),
+family:STANDALONE?`<p style="margin:0">Invite someone to use Recipe Box. Choose what to send:</p><div id="invBox" style="display:flex;flex-direction:column;gap:12px">${inviteHTML()}</div>`:'',
+display:`<p class="lblp">Appearance</p><div class="seg" role="group" aria-label="Appearance" style="align-self:flex-start">${['light','dark','auto'].map(t=>`<button data-s="theme" data-t="${t}" aria-pressed="${getTheme()===t}">${t==='light'?'Light':t==='dark'?'Dark':'Match device'}</button>`).join('')}</div>
 <p class="lblp">Text size</p><div class="seg" role="group" aria-label="Text size" style="align-self:flex-start">${[['m','Regular'],['l','Larger'],['xl','Largest']].map(([k,l])=>`<button data-s="text" data-t="${k}" aria-pressed="${getText()===k}">${l}</button>`).join('')}</div>
-<hr><p class="lblp">Start over</p><div class="acts" style="justify-content:flex-start">${SEED.recipes.length?`<button class="btn" data-s="seed">Reload the starting recipes</button>`:''}<button class="btn danger" data-s="empty">Empty the recipe box</button></div>
+<p class="subtle">Each device remembers its own look and text size.</p>`};
+  const w=openDlg(`<h2>Settings</h2><p style="margin:0">New to Recipe Box or stuck on something? <a href="./help.html" target="_blank" rel="noopener"><b>Open the help guide</b></a>, or <button class="inlinelink" data-s="tour">take the quick tour</button>.</p>
+<div class="stabs" role="tablist" aria-label="Settings">${tabs.map(([k,l,c])=>`<button type="button" role="tab" class="stab ${c}" id="st-${k}" aria-controls="sp-${k}" aria-selected="${k===setTab}" tabindex="${k===setTab?0:-1}">${STI[k]}<span>${esc(l)}</span></button>`).join('')}</div>
+${tabs.map(([k])=>`<div class="spanel" role="tabpanel" id="sp-${k}" aria-labelledby="st-${k}" tabindex="0"${k===setTab?'':' hidden'}>${PN[k]}</div>`).join('')}
 <div class="acts"><button class="btn" data-close>Close</button></div>`);
-  w.addEventListener('click',async e=>{const b=e.target.closest('[data-s]');if(!b)return;const a=b.dataset.s;
+  w.querySelector('.dlg').classList.add('settings');
+  const showTab=(k,focus)=>{setTab=k;$$('[role=tab]',w).forEach(t=>{const on=t.id==='st-'+k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});$$('.spanel',w).forEach(p=>p.hidden=p.id!=='sp-'+k);const d=w.querySelector('.dlg');if(d)d.scrollTop=0};
+  w.addEventListener('keydown',e=>{const t=e.target.closest('[role=tab]');if(!t)return;const all=$$('[role=tab]',w);let i=all.indexOf(t);
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')i=(i+1)%all.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')i=(i-1+all.length)%all.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=all.length-1;else return;
+    e.preventDefault();showTab(all[i].id.slice(3),true)});
+  w.addEventListener('click',async e=>{const tb=e.target.closest('[role=tab]');if(tb){showTab(tb.id.slice(3));return}const b=e.target.closest('[data-s]');if(!b)return;const a=b.dataset.s;
+    if(a==='copyai'){const box=$('#aiBox',w),msg=$('#aiMsg',w),ta=$('#aiText',w);let copied=false;try{await navigator.clipboard.writeText(aiPrompt());copied=true}catch(e){}
+      if(copied){toast('AI prompt copied. Paste it into a new chat.');msg.innerHTML='<b>Copied.</b> Paste it into a new chat with your AI assistant, then add your recipe right after it.'}
+      else{box.hidden=false;$('[data-s=showai]',w).setAttribute('aria-expanded','true');$('[data-s=showai]',w).textContent='Hide the prompt';msg.innerHTML='<b>Copy this prompt:</b> press and hold in the box (or click in it), choose <b>Select All</b>, then <b>Copy</b>.';ta.focus();ta.select()}
+      return}
+    if(a==='showai'){const box=$('#aiBox',w);box.hidden=!box.hidden;b.setAttribute('aria-expanded',!box.hidden);b.textContent=box.hidden?'Show the prompt':'Hide the prompt';if(box.hidden)$('#aiMsg',w).textContent='';return}
+    if(a==='aipaste'){const ta=$('#aiPaste',w),msg=$('#aiPasteMsg',w);if(!ta.value.trim()){msg.textContent='Paste what the AI gave you into the box first.';ta.focus();return}
+      const rc=recipeFromText(ta.value);if(!rc){msg.textContent="That doesn't look like a Recipe Box recipe. Make sure you copied all of what the AI gave you, from the very first line to the very last.";ta.focus();return}
+      w.remove();sharedPreview(rc);return}
     if(a==='install'&&installEvt){installEvt.prompt();const c=await installEvt.userChoice;installEvt=null;if(c.outcome==='accepted')w.remove();return}
     if(a==='connect'){const pid=b.dataset.p;w.remove();try{await PROV[pid].connect()}catch(e){toast('Could not connect to '+PROV[pid].name+'. Please try again.')}return}
     if(a==='syncnow'){w.remove();syncTap();return}
@@ -1285,7 +1406,7 @@ ${STANDALONE?`<hr><p class="lblp">Save recipes from websites</p><p><b>On a compu
     confirmDlg('Restore this backup?',`The file has ${box.recipes.length} recipes. Restoring replaces what's on this device now.`,'Restore backup',()=>{S.box=ensureBox(box);S.letter=null;persist();toast('Backup restored');go('/')})}catch(err){toast("That file isn't a Recipe Box backup")}};fr.readAsText(file)})}
 
 /* ---------- share one recipe ---------- */
-const SHARE_HINT='Open Recipe Box and choose “Add a shared recipe” in the settings menu, or on the Add recipe screen.';
+const SHARE_HINT='Open Recipe Box, tap Add recipe, then choose “A shared file.” (It’s also in settings, on the Add recipes tab.)';
 function cleanShared(rc){rc=rc&&typeof rc==='object'?rc:{};const s=v=>typeof v==='string'?v.trim():'';const n=v=>typeof v==='number'&&isFinite(v)?v:null;
   const o={name:s(rc.name)||'Untitled recipe',tags:[...new Set((Array.isArray(rc.tags)?rc.tags:[]).map(s).filter(Boolean))]};
   ['desc','src','yld','ut','notes','story'].forEach(k=>{const v=s(rc[k]);if(v)o[k]=v});
@@ -1312,6 +1433,7 @@ function sharedCopyName(name){let n=name+' (shared)',k=2;while(S.box.recipes.som
 function readSharedFile(file){const fr=new FileReader();fr.onload=()=>{let j;try{j=JSON.parse(fr.result)}catch(e){j=null}
     if(j&&j.kind==='recipe'&&j.recipe){sharedPreview(j.recipe);return}
     if(j&&(Array.isArray(j.recipes)||(j.box&&Array.isArray(j.box.recipes)))){mergeDlg(j.box||j);return}
+    {const rc=j?recipeFromObj(j):recipeFromText(fr.result);if(rc){sharedPreview(rc);return}}
     toast("That file isn't a shared recipe")};fr.onerror=()=>toast('That file could not be opened');fr.readAsText(file)}
 function mergeDlg(box){const names=new Set(S.box.recipes.map(r=>(r.name||'').trim().toLowerCase()));const add=[],skip=[];
   (Array.isArray(box.recipes)?box.recipes:[]).forEach(raw=>{const r=fixRecipe(clone(raw));if(!r)return;const k=(r.name||'').trim().toLowerCase();if(names.has(k)){skip.push(r);return}names.add(k);add.push(r)});
@@ -1866,7 +1988,7 @@ function viewImport(){return `<a class="back" href="#/new">${I.back}Back to addi
 <div class="field"><label for="impLink">Web link (optional)</label><input class="in" id="impLink" type="url" placeholder="https://" autocomplete="off"><span class="help">Saved with the recipe so you can always find the original.</span></div>
 <p class="subtle" id="impMsg" role="status"></p>
 ${STANDALONE?`<div class="callout" style="margin:0">${I.bulb}<span><b>Faster:</b> on a computer, use the “Save to Recipe Box” button. One click on any recipe website brings the recipe here.
-On a tablet or phone, use the “Copy Web Recipe” bookmark to copy a recipe in one tap, then paste it here. Both are set up in the settings menu.</span></div>`:''}
+On a tablet or phone, use the “Copy Web Recipe” bookmark to copy a recipe in one tap, then paste it here. Both are set up in settings, on the Add recipes tab.</span></div>`:''}
 <div class="actions"><button class="btn primary" data-act="doimport">${I2.paste}Read this recipe</button><a class="btn" href="#/new">Type it in myself</a></div></div></div>`}
 
 /* ---------- printing ---------- */
@@ -1980,7 +2102,7 @@ Heads up: when you first open the link, the recipe box will be empty. That's nor
 3. ${icon}
 4. On the welcome screen, tap "Restore from a backup file" and pick the file you saved.
 
-Already using Recipe Box? Skip step 4. Instead, open settings and tap "Add recipes from a backup file." That adds my recipes and keeps all of yours.
+Already using Recipe Box? Skip step 4. Instead, open settings, go to the Backups tab, and tap "Add recipes from a backup file." That adds my recipes and keeps all of yours.
 
 After that, the recipes are yours. Anything you add or change stays on your device and won't affect mine.`;
   return `Hi! I've been using a free app called Recipe Box to keep my recipes, and I think you'd like it. It works on computers, tablets, and phones, with no account or sign-up, and your recipes stay private on your own device.
@@ -2228,11 +2350,11 @@ function openSyncPop(btn){const ex=$('.syncpop');if(ex){ex.remove();return}const
   const s=SY.status;p.innerHTML=`<h2>Sync</h2><p>Connected to <b>${esc(P.name)}</b>${SY.st.account?` as ${esc(SY.st.account)}`:''}.</p><p class="subtle">Last synced ${ago(SY.st.last)}.</p>
 ${s==='signin'?`<p>Sync needs you to sign in again to keep going.</p><button class="btn primary" data-act="syncnow">Continue syncing</button>`:s==='conflict'?`<button class="btn primary" data-act="syncfix">Choose which changes to keep</button>`:`<button class="btn primary" data-act="syncnow">Sync now</button>`}
 ${s==='error'?`<p class="warn">${esc(SY.msg)}</p>`:''}${s==='offline'?'<p>You’re offline. Recipe Box keeps working, and changes sync once you’re connected.</p>':''}
-<button class="btn" data-act="settings">Sync settings</button>`;btn.parentElement.appendChild(p)}
+<button class="btn" data-act="settings" data-v="sync">Sync settings</button>`;btn.parentElement.appendChild(p)}
 function syncSettingsHTML(){if(!STANDALONE)return '';const ps=provList();
-  if(SY.st){const P=PROV[SY.st.prov];return `<hr><p class="lblp">Sync</p><p>Syncing with <b>${esc(P?P.name:'?')}</b>${SY.st.account?` as ${esc(SY.st.account)}`:''}. Last synced ${ago(SY.st.last)}.</p><p class="subtle">Your recipes are kept in a “Recipe Box” folder there, one small file per recipe, and stay in step on every device you connect to the same account.</p><div class="acts" style="justify-content:flex-start;margin:0"><button class="btn" data-s="syncnow">Sync now</button><button class="btn danger" data-s="syncoff">Turn off sync</button></div>`}
-  if(!ps.length)return `<hr><p class="lblp">Sync</p><p class="subtle">Sync isn’t set up for this copy of Recipe Box yet.</p>`;
-  return `<hr><p class="lblp">Sync</p><p>Keep your recipes in step on your computer, tablet, and phone by connecting your own cloud storage. Recipe Box only sees its own folder, not your other files.</p><div class="acts" style="justify-content:flex-start;margin:0">${ps.map(p=>`<button class="btn" data-s="connect" data-p="${p.k}">Connect ${esc(p.name)}</button>`).join('')}</div>`}
+  if(SY.st){const P=PROV[SY.st.prov];return `<p>Syncing with <b>${esc(P?P.name:'?')}</b>${SY.st.account?` as ${esc(SY.st.account)}`:''}. Last synced ${ago(SY.st.last)}.</p><p class="subtle">Your recipes are kept in a “Recipe Box” folder there, one small file per recipe, and stay in step on every device you connect to the same account.</p><div class="acts" style="justify-content:flex-start;margin:0"><button class="btn" data-s="syncnow">Sync now</button><button class="btn danger" data-s="syncoff">Turn off sync</button></div>`}
+  if(!ps.length)return `<p class="subtle">Sync isn’t set up for this copy of Recipe Box yet.</p>`;
+  return `<p>Keep your recipes in step on your computer, tablet, and phone by connecting your own cloud storage. Recipe Box only sees its own folder, not your other files.</p><div class="acts" style="justify-content:flex-start;margin:0">${ps.map(p=>`<button class="btn" data-s="connect" data-p="${p.k}">Connect ${esc(p.name)}</button>`).join('')}</div>`}
 
 /* ---------- events ---------- */
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='dmin'||t.id==='dmax'){let a=+$('#dmin').value,b=+$('#dmax').value;if(a>b){if(t.id==='dmin'){b=a;$('#dmax').value=b}else{a=b;$('#dmin').value=a}}S.dmin=a;S.dmax=b;const du=$('.dual');du.style.setProperty('--a',String((a-1)/4));du.style.setProperty('--b',String((b-1)/4));$('#dsum').textContent=diffSummary();t.setAttribute('aria-valuetext',DIFF[+t.value-1]);return}
@@ -2287,6 +2409,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.cartwrap'))closeCar
     const d=parseRecipeText(['Ingredients',ing,'Instructions',st].join('\n'));d.name=scanName($('#scName').value);const bk=$('#scBook').value.trim();if(bk)d.src=bk;
     d.ing.forEach(l=>{const m=l.i&&l.i.match(/^\(([^)]+)\)\s*(.+)$/);if(m){l.i=m[2];l.n=[m[1].toLowerCase(),l.n].filter(Boolean).join(', ')}});d.__scan=true;d.__for='new';S.draft=d;toast(`Found ${d.ing.filter(l=>l.i).length} ingredients and ${d.steps.filter(x=>x.t).length} steps`);go('/new')}
   else if(a==='doimport'){const t=$('#impText').value;if(!t.trim()){$('#impMsg').textContent='Paste a recipe into the box first.';$('#impText').focus();return}
+    if(/^\s*(```|\{)/.test(t)){const rc=recipeFromText(t);if(rc){sharedPreview(rc);return}}
     const mm=t.match(/RBX1\.([A-Za-z0-9_-]+)\./);const pd=mm?draftFromPayload(mm[1]):null;if(pd){if($('#impLink').value.trim())pd.link=$('#impLink').value.trim();pd.__for='new';S.draft=pd;tryGrabPhoto(pd.__img);toast(`Found ${pd.ing.filter(l=>l.i).length} ingredients and ${pd.steps.filter(s=>s.t).length} steps`);go('/new');return}
     const d=parseRecipeText(t,$('#impLink').value);d.__for='new';S.draft=d;const ni=d.ing.filter(l=>l.i).length,ns=d.steps.filter(s=>s.t).length;toast(`Found ${ni} ingredients and ${ns} steps`);go('/new')}
   else if(a==='doprint'){window.print()}
@@ -2311,7 +2434,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.cartwrap'))closeCar
   else if(a==='trashempty'){confirmDlg('Empty Recently deleted?',`All ${S.trash.length} ${S.trash.length===1?'recipe':'recipes'} in Recently deleted will be gone for good. This can't be undone.`,'Empty it',()=>{S.trash=[];saveTrash();render();toast('Recently deleted is empty')})}
   else if(a==='timer')addTimer(+v,b.dataset.l);
   else if(a==='timerdel'){const t=S.cook.timers[+v];clearInterval(t.h);S.cook.timers.splice(+v,1);$('#runTimers').innerHTML=timerChips()}
-  else if(a==='settings')settingsDlg();});
+  else if(a==='settings')settingsDlg(v);});
 document.addEventListener('submit',e=>{const f=e.target;if(f.dataset.form==='shopadd'){e.preventDefault();const v=$('#shopNew').value.trim();if(v){S.box.shop.extra.push({t:v});persist();render();$('#shopNew').focus()}}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;if(b.dataset.w==='seed')startBox(freshBox(true));if(b.dataset.w==='empty')startBox(freshBox(false))});
 document.addEventListener('change',e=>{if(e.target.id!=='wfile')return;const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(fr.result);if(j&&j.kind==='recipe'&&j.recipe){startBox(freshBox(false));sharedPreview(j.recipe,true);return}const box=j.box||j;if(!Array.isArray(box.recipes))throw 0;startBox(box);toast('Backup restored')}catch(err){toast("That file isn't a Recipe Box backup")}};fr.readAsText(f)});
